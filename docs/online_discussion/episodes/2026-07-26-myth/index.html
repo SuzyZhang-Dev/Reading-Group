@@ -344,13 +344,13 @@
             opacity: 0.6;
         }
 
-        font-size: 0.68rem;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        color: var(--ink-faint);
-        font-family: 'JetBrains Mono',
-        monospace;
-        margin-bottom: 12px;
+        .player-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 12px;
         }
 
         .player-controls {
@@ -721,6 +721,121 @@
 
         ::-webkit-scrollbar-thumb:hover {
             background: var(--ink-faint);
+        }
+
+        /* ── 手机端适配 ── */
+        @media (max-width: 600px) {
+            /* 顶栏：不再吸顶，隐藏站名，导航缩小且不折行 */
+            .site-header {
+                position: static;
+                padding: 10px 16px;
+                gap: 6px;
+            }
+
+            .vol-trigger {
+                padding: 4px 8px;
+            }
+
+            .site-logo {
+                display: none;
+            }
+
+            .header-nav {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                gap: 0;
+            }
+
+            .header-nav a {
+                font-size: 0.72rem;
+                letter-spacing: 0.02em;
+                padding: 4px 4px;
+                white-space: nowrap;
+            }
+
+            .header-nav .divider {
+                display: none;
+            }
+
+            /* 标题区收紧 */
+            .episode-header {
+                padding: 28px 0 22px;
+                margin-bottom: 28px;
+            }
+
+            .episode-title {
+                font-size: 1.5rem;
+            }
+
+            .episode-meta {
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            /* 播放器：改成固定在屏幕底部的迷你条 */
+            .audio-section,
+            .audio-section.is-unstuck {
+                position: fixed;
+                top: auto;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                margin: 0;
+                padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+                border-radius: 0;
+                opacity: 1;
+                box-shadow: 0 -4px 18px rgba(42, 35, 24, 0.25);
+                z-index: 120;
+            }
+
+            .player-label {
+                display: none;
+            }
+
+            .player-controls {
+                gap: 12px;
+            }
+
+            .play-btn {
+                width: 36px;
+                height: 36px;
+            }
+
+            .now-playing {
+                font-size: 0.72rem;
+                margin-bottom: 6px;
+            }
+
+            .time-display {
+                margin-top: 4px;
+                font-size: 0.62rem;
+            }
+
+            /* 给底部播放条留出空间 */
+            .page-wrap {
+                padding-bottom: 110px;
+            }
+
+            /* 段落：发言人和时间放在正文上方，正文占满宽度 */
+            .segment {
+                grid-template-columns: 1fr;
+                gap: 4px;
+                padding: 12px 0;
+                scroll-margin-bottom: 96px;
+            }
+
+            .seg-left {
+                flex-direction: row;
+                align-items: baseline;
+                justify-content: flex-start;
+                gap: 8px;
+                padding-top: 0;
+            }
+
+            .seg-text {
+                font-size: 0.9rem;
+                line-height: 1.85;
+            }
         }
     </style>
 </head>
