@@ -32,7 +32,8 @@
             font-weight: 700;
         }
 
-        a {
+        a,
+        summary {
             display: inline-block;
             padding: 14px 22px;
             border-radius: 999px;
@@ -44,13 +45,73 @@
             transition: transform .15s ease, opacity .15s ease;
         }
 
-        a:hover {
+        a:hover,
+        summary:hover,
+        details[open] summary {
             transform: translateY(-2px);
             opacity: 1;
         }
 
-        a:active {
+        a:active,
+        summary:active {
             transform: translateY(0);
+        }
+
+        /* 圣诞树共读：点开选年份 */
+        .years {
+            display: inline-block;
+            position: relative;
+        }
+
+        summary {
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            margin: 0 0 3px 10px;
+            border: solid currentColor;
+            border-width: 0 1.5px 1.5px 0;
+            transform: rotate(45deg);
+            transition: transform .15s ease;
+        }
+
+        details[open] summary::after {
+            transform: translateY(3px) rotate(225deg);
+        }
+
+        .years-menu {
+            position: absolute;
+            z-index: 1;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            padding: 6px;
+            border: 1px solid rgba(255, 255, 255, .28);
+            border-radius: 20px;
+            background: #111;
+        }
+
+        .years-menu a {
+            display: block;
+            padding: 11px 0;
+            border: 0;
+            border-radius: 14px;
+        }
+
+        .years-menu a:hover,
+        .years-menu a:focus-visible {
+            transform: none;
+            background: rgba(255, 255, 255, .12);
         }
     </style>
 </head>
@@ -59,10 +120,26 @@
     <main class="wrap">
         <h1>Moon Night</h1>
         <a href="./annual_report_2025/index.html">书封集 · Book Wrapped</a>
-        <a href="./kuusi/">圣诞树共读 · Reading Tree</a>
+        <details class="years">
+            <summary>圣诞树共读 · Reading Tree</summary>
+            <div class="years-menu">
+                <a href="./kuusi/">2025</a>
+                <a href="./kuusi_2026/">2026</a>
+            </div>
+        </details>
         <a href="./online_discussion/index.html">共读记录 · Archive</a>
         <a href="https://moonclassic.netlify.app/" target="_blank" rel="noopener">与月言书 · Playlist</a>
     </main>
+    <script>
+        // 点别处或按 Esc 收起年份菜单
+        const years = document.querySelector('.years');
+        document.addEventListener('click', (e) => {
+            if (!years.contains(e.target)) years.open = false;
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') years.open = false;
+        });
+    </script>
 </body>
 
 </html>
