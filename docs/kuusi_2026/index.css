@@ -26,6 +26,9 @@
   --berry-kiss: #5D060A;
   --candle-glow: #FFC56D;
   --winter-garden: #4D3E1B;
+  --box: #54281F; /* 树下的小礼盒 */
+  --box-lid: #633126;
+  --box-ribbon: #A08252;
 }
 
 /* 浅色雪地：左上角按钮切换 */
@@ -51,6 +54,18 @@
   --title-shadow: rgba(120,80,50,0.18);
   --glow: 22%;
   --sparkle: #D9A441;
+  --box: #C9988A;
+  --box-lid: #BE8778;
+  --box-ribbon: #DDBF8C;
+}
+
+/* 树下的小礼盒 */
+.tree-gift {
+  transition: transform 0.3s ease;
+  transform-origin: 50% 100%;
+}
+.tree-gift:hover {
+  transform: scale(1.12);
 }
 
 /* 圣诞礼盒 */

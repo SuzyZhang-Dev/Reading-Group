@@ -56,7 +56,7 @@ const BookDetail: React.FC<BookDetailProps> = ({ record, onClose }) => {
               </p>
             </div>
           </div>
-          <ChristmasGift key={`${record.treeId}-${record.wordCount}`} member={record.member} />
+          <ChristmasGift key={`${record.treeId}-${record.bookTitle}`} member={record.member} />
         </div>
 
         {/* Footer decoration */}

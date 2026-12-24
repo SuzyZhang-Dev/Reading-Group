@@ -5,6 +5,7 @@ export interface ReadingRecord {
   wordCount: number;
   bookTitle: string;
   review?: string;
+  underTree?: boolean; // 装在树下的小礼盒里，不挂在树上
 }
 
 export interface TreeGroup {

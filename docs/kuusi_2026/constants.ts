@@ -1,4 +1,5 @@
 
+import { UNDER_TREE } from './underTree';
 import { ColorPalette, ReadingRecord } from './types';
 
 // 颜色的实际取值在 index.css 的 :root 里，换配色只改那里
@@ -123,5 +124,5 @@ const TREE_DATA: ReadingRecord[] = [
 ];
 
 export const parseCSVData = (): ReadingRecord[] => {
-  return TREE_DATA;
+  return [...TREE_DATA, ...UNDER_TREE];
 };

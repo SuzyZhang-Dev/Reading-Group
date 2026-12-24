@@ -4,6 +4,7 @@ import { ReadingRecord } from '../types';
 import { COLORS } from '../constants';
 import { Star } from 'lucide-react';
 import SnowCap from '../snow/SnowCap';
+import TreeGift from './TreeGift';
 
 interface ChristmasTreeProps {
   treeId: string;
@@ -22,8 +23,10 @@ const ChristmasTree: React.FC<ChristmasTreeProps> = ({
 }) => {
   // Sort books by length to naturally form a tree shape when centered
   const sortedRecords = useMemo(() => {
-    return [...records].sort((a, b) => a.bookTitle.length - b.bookTitle.length);
+    return records.filter((r) => !r.underTree).sort((a, b) => a.bookTitle.length - b.bookTitle.length);
   }, [records]);
+
+  const underTree = records.find((r) => r.underTree);
 
   // Clean up title to avoid double brackets
   const formatTitle = (title: string) => {
@@ -204,13 +207,16 @@ const ChristmasTree: React.FC<ChristmasTreeProps> = ({
       </div>
 
       {/* Trunk */}
-      <div
-        className="w-12 h-16 mt-4 rounded-b-lg shadow-2xl opacity-80"
-        style={{
-          background: `linear-gradient(to bottom, ${COLORS.warmWood}, ${COLORS.darkTruffle})`,
-          boxShadow: `0 10px 20px rgba(0,0,0,0.4)`
-        }}
-      />
+      <div className="relative mt-4">
+        <div
+          className="w-12 h-16 rounded-b-lg shadow-2xl opacity-80"
+          style={{
+            background: `linear-gradient(to bottom, ${COLORS.warmWood}, ${COLORS.darkTruffle})`,
+            boxShadow: `0 10px 20px rgba(0,0,0,0.4)`
+          }}
+        />
+        {underTree && <TreeGift record={underTree} onClick={() => onBookClick(underTree)} />}
+      </div>
 
       {/* Group Label */}
       <div className="absolute -bottom-6 w-full text-center">

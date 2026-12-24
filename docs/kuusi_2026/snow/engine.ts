@@ -9,6 +9,7 @@ export interface LedgeOptions {
   maxDepth: number; // 最厚能积多少 px
   initial: number; // 打开页面时已有的积雪，0~1
   perLetter?: boolean; // 大字用：雪分别积在每个字母上，而不是连成一片
+  flat?: boolean; // 平顶用（礼盒盖子）：雪积在元素上沿，不看文字
 }
 
 interface Ledge extends LedgeOptions {
@@ -38,6 +39,14 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 // 把文字画到离屏 canvas 上，找出每一列笔画的最高点
 function traceTop(l: Ledge, scale: number) {
   const n = l.base.length;
+  if (l.flat) {
+    // l.base 默认就是 0，即元素上沿；两端薄、中间厚
+    for (let i = 0; i < n; i++) {
+      const edge = Math.min(i * STEP - PAD, l.w + PAD - i * STEP) - 2;
+      l.cap[i] = edge < 0 ? 0 : Math.min(l.maxDepth, edge * 0.7);
+    }
+    return;
+  }
   const walker = document.createTreeWalker(l.el, NodeFilter.SHOW_TEXT);
   const node = walker.nextNode();
   const fallback = l.h * 0.25;

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { COLORS } from '../constants';
 import { Gift, giftFor } from '../gifts';
+import { UNDER_TREE } from '../underTree';
 import BookTree from './BookTree';
 
 const WISHES = {
@@ -101,7 +102,7 @@ const ChristmasGift: React.FC<{ member: string }> = ({ member }) => {
       <p className="text-lg font-semibold mb-6" style={{ color: COLORS.candleGlow }}>{member} 的 2026</p>
       <BookTree books={gift.books} />
       {gift.books.some((b) => b.tree) && (
-        <p className="mt-4 text-xs opacity-60">亮色的书名，也挂在这次的圣诞树上</p>
+        <p className="mt-4 text-xs opacity-60">{UNDER_TREE.some((r) => r.member === member) ? '亮色的书名，就在这次的圣诞树下' : '亮色的书名，也挂在这次的圣诞树上'}</p>
       )}
       <div className="mt-6 px-2 space-y-2 leading-relaxed">
         <p>你今年在群里打卡的第一本书是《{gift.first.title}》，在第 {gift.first.week} 周。</p>
