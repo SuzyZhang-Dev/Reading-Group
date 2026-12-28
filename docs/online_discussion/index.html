@@ -106,9 +106,14 @@
             max-width: 560px;
         }
 
-        /* ── List label ── */
+        /* ── 年份分割线 ── */
+        .year-group + .year-group {
+            margin-top: 56px;
+        }
+
         .list-label {
             font-size: 0.72rem;
+            font-weight: 400;
             letter-spacing: 0.15em;
             text-transform: uppercase;
             color: var(--ink-faint);
@@ -266,6 +271,10 @@
                 gap: 26px 16px;
             }
 
+            .year-group + .year-group {
+                margin-top: 40px;
+            }
+
             .poster-title {
                 font-size: 0.95rem;
             }
@@ -304,8 +313,7 @@
             <h1 class="hero-title">读书会档案</h1>
         </section>
 
-        <div class="list-label">全部期次</div>
-        <div class="gallery" id="epList">
+        <div id="epList">
             <div class="state-msg" id="stateMsg">加载中…</div>
         </div>
 
@@ -333,7 +341,24 @@
 
                 msg.remove();
                 const frag = document.createDocumentFragment();
+                // 按日期里的年份分组，每年一条分割线、单独起行
+                let curYear = null;
+                let gallery = null;
                 eps.forEach(ep => {
+                    const year = (ep.date || '').slice(0, 4);
+                    if (!gallery || year !== curYear) {
+                        curYear = year;
+                        const group = document.createElement('section');
+                        group.className = 'year-group';
+                        const label = document.createElement('h2');
+                        label.className = 'list-label';
+                        label.textContent = year;
+                        gallery = document.createElement('div');
+                        gallery.className = 'gallery';
+                        group.append(label, gallery);
+                        frag.appendChild(group);
+                    }
+
                     const volStr = 'Vol.' + String(ep.vol).padStart(2, '0');
                     const dateStr = (ep.date || '').replace(/-/g, ' · ');
                     // 海报约定：./posters/<slug>.jpg，缺失则显示占位块
@@ -360,7 +385,7 @@
                             <div class="poster-date">${dateStr}</div>
                         </div>
                     `;
-                    frag.appendChild(a);
+                    gallery.appendChild(a);
                 });
                 list.appendChild(frag);
             } catch (err) {
