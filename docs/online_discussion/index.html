@@ -72,9 +72,9 @@
 
         /* ── Layout ── */
         .page-wrap {
-            max-width: 1040px;
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 0 24px 100px;
+            padding: 0 clamp(24px, 4vw, 48px) 100px;
         }
 
         /* ── Hero ── */
@@ -126,11 +126,23 @@
             background: var(--line);
         }
 
-        /* ── Gallery ── */
+        /* ── Gallery：随窗口宽度 2 → 3 → 4 栏 ── */
         .gallery {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 40px 28px;
+        }
+
+        @media (min-width: 800px) {
+            .gallery {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1160px) {
+            .gallery {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
         }
 
         .poster-card {
@@ -251,7 +263,6 @@
             }
 
             .gallery {
-                grid-template-columns: repeat(2, 1fr);
                 gap: 26px 16px;
             }
 
