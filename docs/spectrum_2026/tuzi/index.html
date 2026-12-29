@@ -4,8 +4,10 @@
 <title>兔子 · 2026阅读光谱</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;800&display=swap" media="print" onload="this.media='all'">
 <style>
+/* 中文字体里没有 ş ğ 这类字母，改用系统的西文字体 */
+@font-face{font-family:Ext;src:local("Helvetica Neue"),local("Segoe UI"),local("Roboto"),local("Arial");unicode-range:U+100-24F,U+1E00-1EFF}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:dark;background:#0a0607;color:#f5efe0;font:16px/1.55 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+body{margin:0;color-scheme:dark;background:#0a0607;color:#f5efe0;font:16px/1.55 Ext,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
 .top{--x:max(16px,2.5vw);position:relative;display:grid;grid-template-columns:100%}
 #altar{grid-area:1/1;display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #altar:focus{outline:0}#altar:focus-visible{outline:3px solid #a99bd6;outline-offset:-3px}
@@ -18,6 +20,7 @@ h1 span{display:block}.say span{display:inline-block}
 .say p{margin:0;word-break:keep-all;text-wrap:balance}
 .say p+p{margin-top:10px;font-size:14px}
 form{grid-area:3/1;display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px var(--x) 14px}
+form[hidden]{display:none}
 label span{padding:0 9px}
 @media(min-width:600px){h1{font-size:52px}h1 span{display:inline-block}.say{grid-area:1/1;margin-top:95px}form{grid-area:2/1;gap:8px 20px}label span{padding:0 14px}}
 @media(min-width:1000px){h1{margin-top:36px}.say{margin-top:103px}form{grid-area:1/1;justify-self:end;justify-content:end;margin-top:36px;max-width:calc(50% - 130px)}}
@@ -155,7 +158,7 @@ const sweep=()=>{let t0;const f=t=>{if(!intro)return;t0??=t;const p=Math.min(1,(
 const deep=(a,b)=>b.l-a.l;
 const draw=()=>{
 cols=size();wide=out.clientWidth;
-const f=new FormData(ctl),k=f.get('kind'),sort=f.get('sort'),L=B.filter(b=>!k||b.k===k);
+const f=new FormData(ctl),k=f.get('kind'),sort=f.get('sort')||'color',L=B.filter(b=>!k||b.k===k);
 const lit=L.filter(b=>b.c&&tint(b)).sort((a,b)=>a.h-b.h),grey=L.filter(b=>b.c&&!tint(b)).sort((a,b)=>a.l-b.l),none=L.filter(b=>!b.c);
 const g=pour(grey,split(lit));
 // 9 列时上下一一对应：光谱的每一列就是书墙的那一列

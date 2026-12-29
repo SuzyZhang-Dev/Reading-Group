@@ -12,14 +12,15 @@ python3 build.py que      只重做一个人（入口页照样更新）
 网页写进 ../docs/spectrum_2026/；people/ 里另存一份可以单独发人的“单页版.html”。
 """
 from datetime import date,timedelta
-import base64,html as H,io,json,re,shutil,sys,warnings
+import base64,html as H,io,json,re,shutil,sys,unicodedata,warnings
 from pathlib import Path
 import numpy as np,openpyxl
 from PIL import Image
 warnings.simplefilter("ignore")
 D=Path(__file__).resolve().parent;OUT=D.parent/"docs/spectrum_2026"
 START=8  # 光谱从这个色相（OKLCH 角度）开始
-ALSO={"月份":"记录（阅毕）时间","性别":"作者性别","字数":"字数（万）"}  # 同一列的另一种叫法
+ALSO={"月份":["记录（阅毕）时间","读完日期"],"性别":["作者性别"],"字数":["字数（万）"],"国家":["国籍"]}  # 同一列的其他叫法
+SHORT={"法国":"法","美国":"美","英国":"英","德国":"德","中国":"中","中国台湾":"台","日本":"日","韩国":"韩","俄罗斯":"俄","爱尔兰":"爱","挪威":"挪","匈牙利":"匈","奥地利":"奥"}  # 国家单独成列时，换成和大家一样的简称
 MON={m:i+1 for i,m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
 
 def oklab(rgb):
@@ -62,7 +63,7 @@ def main_color(im):
 def month(v):
     if hasattr(v,"month"): return v.month
     if isinstance(v,(int,float)) and v>40000: return (date(1899,12,30)+timedelta(int(v))).month  # Excel 的日期序号
-    s=str(v or "").strip().lower();m=re.search(r"\d+",s)
+    s=str(v or "").strip().lower();m=re.search(r"(?<=\d{4}[./-])\d{1,2}",s) or re.search(r"\d+",s)   # 2026.03.05 取中间的 3
     return MON.get(s[:3]) or (int(m[0]) if m and 1<=int(m[0])<=12 else 0)
 
 def number(v):
@@ -76,15 +77,20 @@ def read(path):
         h=next((i for i,r in enumerate(rows) if any(str(c or "").strip()=="书名" for c in r)),None)
         if h is None: continue
         col={str(c).strip():i for i,c in reversed(list(enumerate(rows[h]))) if c}
-        for k,v in ALSO.items():
-            if k not in col and v in col: col[k]=col[v]
+        for k,vs in ALSO.items():
+            for v in vs:
+                if v in col: col.setdefault(k,col[v])
         get=lambda r,k:r[col[k]] if k in col and col[k]<len(r) else None
-        txt=lambda v:re.sub(r"\s+"," ",str(v or "")).strip()
+        txt=lambda v:unicodedata.normalize("NFC",re.sub(r"\s+"," ",str(v or "")).strip())   # ş 之类拆开写的字母合回一个
         L=[]
         for r in rows[h+1:]:
             if not txt(get(r,"书名")) or ("计数" in col and not isinstance(get(r,"计数"),(int,float))): continue
             if "作者" in col and not any(txt(get(r,k)) for k in("作者","月份","评分")): continue  # 只有书名的是待读
-            L.append(dict(n=int(get(r,"计数") or len(L)+1),m=month(get(r,"月份")),t=txt(get(r,"书名")),a=txt(get(r,"作者")),g=txt(get(r,"性别")),k=txt(get(r,"分类")),s=number(get(r,"评分")),w=number(get(r,"字数"))))
+            t=re.sub(r"^《([^《》]*)》$|^<([^<>]*)>$",lambda m:(m[1] or m[2]).strip(),txt(get(r,"书名")));a=txt(get(r,"作者"))
+            if c:=txt(get(r,"国家")):
+                if c not in("中国","中国台湾"): a=re.sub(r"(?<=[\u4e00-\u9fff]) (?=[\u4e00-\u9fff])","·",a)   # 译名里的空格是间隔号
+                a=f"[{SHORT.get(c,c)}]{a}"
+            L.append(dict(n=int(get(r,"计数") or len(L)+1),m=month(get(r,"月份")),t=t,a=a,g=txt(get(r,"性别")),k=txt(get(r,"分类")),s=number(get(r,"评分")),w=number(get(r,"字数"))))
         return L
     raise SystemExit(f"{path} 里找不到“书名”这一列")
 
@@ -103,9 +109,11 @@ def person(p):
     src=D/"people"/p["slug"];B=read(p["path"]);more=src/"补充.json"
     for n,x in (json.loads(more.read_text()) if more.exists() else {}).items():
         b=next(b for b in B if b["n"]==int(n))
+        head=re.match(r"\[.+?\]|",b["a"])[0]   # 改作者名时，留住表格里的国家
         for k,v in x.items():
+            if k=="作者": v=head+v
             if k!="国家": b[{"书名":"t","作者":"a","性别":"g","分类":"k"}[k]]=v
-        if "国家" in x: b["a"]=f"[{x['国家']}]{b['a']}"
+        if "国家" in x: b["a"]=f"[{x['国家']}]"+re.sub(r"^\[.+?\]","",b["a"])
     full=sum(b["w"]>0 for b in B)>=.9*len(B);words=round(sum(b.pop("w") for b in B)) if full else 0  # 字数没填全就不报总数
     women={x for b in B if b.pop("g")=="女" for x in authors(b["a"]) if x}-set(p.get("men",[]))
     lands={x for b in B for x in re.findall(r"\[(.+?)\]",b["a"])}
@@ -125,7 +133,11 @@ def person(p):
     total=f"读完 {len(B)} 本书"+(f"，约 {words} 万字" if words else "")
     who="，".join(x for x in(f"作者来自 {len(lands)} 个国家和地区"+("" if women else "。") if lands else "",f"<span>其中有 {len(women)} 位女作家。</span>" if women else "") if x)
     js=lambda L:json.dumps(L,ensure_ascii=False).replace("<","\\u003c")
-    kw=dict(NAME=H.escape(p["name"]))
+    # 表里没有的条目不做筛选：没填月份、评分就没有那个排法，没分虚构和非虚构就没有类别
+    pick=lambda name,legend,L:f"<fieldset><legend>{legend}</legend>\n"+"\n".join(f'<label><input type="radio" name="{name}" id="{i}" value="{v}"{"" if j else " checked"}><span>{t}</span></label>' for j,(i,v,t) in enumerate(L))+"</fieldset>\n"
+    sorts=[("s-color","color","光谱")]+[("s-month","month","月份")]*any(b["m"] for b in B)+[("s-star","star","评分")]*any(b["s"] for b in B)
+    tools=(pick("sort","排列方式",sorts) if len(sorts)>1 else "")+(pick("kind","类别",[("k-all","","全部"),("k-fic","虚构","虚构"),("k-non","非虚构","非虚构")]) if len({b["k"] for b in B})>1 else "")
+    kw=dict(NAME=H.escape(p["name"]),TOOLS=f'<form id="ctl">\n{tools}</form>\n' if tools else '<form id="ctl" hidden></form>\n')
     page=fill("template.html",DATA=js(B),SAY=f"{H.escape(p['name'])}{total}。"+(f"<br>{who}" if who else ""),BACK='<a class="back" href="../">垃圾站2026</a>\n',FOOT='<footer><button type="button" id="save">存成长图</button><button type="button" id="swap">换封面</button></footer>\n',LIVE=(D/"live.js").read_text().strip(),SLUG=p["slug"],**kw)
     (out/"index.html").write_text(re.sub(r'<meta name="claude:search".*?>\n?',"",page))
     more=src/"线上封面";new=json.loads((more/"目录.json").read_text()) if (more/"目录.json").exists() else {}

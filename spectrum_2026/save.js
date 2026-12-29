@@ -29,7 +29,7 @@ for(let i=0;!f.contentWindow?.pic;i++){if(i>400)throw Error('页面没载下来�
 const win=f.contentWindow,doc=f.contentDocument;
 doc.head.append(Object.assign(doc.createElement('style'),{textContent:'html{overflow:hidden}#ctl,footer,.back{display:none!important}'}));
 for(const i of document.querySelectorAll('#ctl input'))doc.getElementById(i.id).checked=i.checked;
-const kind=document.querySelector('#ctl [name=kind]:checked').value;
+const kind=document.querySelector('#ctl [name=kind]:checked')?.value??'';
 if(kind)doc.querySelector('h1').append(Object.assign(doc.createElement('span'),{textContent:kind,style:'font-size:.5em;margin-left:.6em'}));
 for(const n in over)win.pic.wear(n,over[n]);
 win.pic.draw();
@@ -92,7 +92,7 @@ const d=el(`<dialog class="lp" aria-labelledby="lph"><h2 id="lph">存成长图</
 <p class="tell" role="status"></p><div class="view" tabindex="0" aria-label="预览" hidden><img alt="长图预览"></div>
 <div class="row"><a class="act main" hidden>下载图片</a><button type="button" class="act main" value="share" hidden>保存或转发</button><button type="button" class="act main" value="again" hidden>再试一次</button><button type="button" class="act" value="no">关闭</button></div></dialog>`);
 const $=q=>d.querySelector(q),tell=$('.tell'),view=$('.view'),img=$('img'),down=$('a'),share=$('[value=share]'),again=$('[value=again]'),made={};
-const part=document.querySelector('#ctl [name=kind]:checked').value;
+const part=document.querySelector('#ctl [name=kind]:checked')?.value??'';
 let turn=0,now;
 const show=async k=>{
 const id=++turn;now=k;d.querySelectorAll('.two button').forEach(b=>b.setAttribute('aria-pressed',b.value===k));

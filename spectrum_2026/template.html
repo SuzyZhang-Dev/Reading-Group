@@ -5,8 +5,10 @@
 <meta name="claude:search" content="A 2026 reading list as a colour spectrum on black. Under a gold sun, after Hilma af Klint's Altarpiece No. 1, a spectrum of cells flares across the full page width, one cell per coloured cover; sliding over it magnifies cells and shows the book, clicking jumps to it. Below, a gapless masonry wall of covers, nine columns on desktop, runs red to violet and then black to white. Sort by spectrum, month or rating, filter fiction or non-fiction. 年度书单，光谱，书封瀑布流，色彩书墙。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;800&display=swap" media="print" onload="this.media='all'">
 <style>
+/* 中文字体里没有 ş ğ 这类字母，改用系统的西文字体 */
+@font-face{font-family:Ext;src:local("Helvetica Neue"),local("Segoe UI"),local("Roboto"),local("Arial");unicode-range:U+100-24F,U+1E00-1EFF}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:dark;background:#0a0607;color:#f5efe0;font:16px/1.55 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+body{margin:0;color-scheme:dark;background:#0a0607;color:#f5efe0;font:16px/1.55 Ext,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
 .top{--x:max(16px,2.5vw);position:relative;display:grid;grid-template-columns:100%}
 #altar{grid-area:1/1;display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #altar:focus{outline:0}#altar:focus-visible{outline:3px solid #a99bd6;outline-offset:-3px}
@@ -19,6 +21,7 @@ h1 span{display:block}.say span{display:inline-block}
 .say p{margin:0;word-break:keep-all;text-wrap:balance}
 .say p+p{margin-top:10px;font-size:14px}
 form{grid-area:3/1;display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px var(--x) 14px}
+form[hidden]{display:none}
 label span{padding:0 9px}
 @media(min-width:600px){h1{font-size:52px}h1 span{display:inline-block}.say{grid-area:1/1;margin-top:95px}form{grid-area:2/1;gap:8px 20px}label span{padding:0 14px}}
 @media(min-width:1000px){h1{margin-top:36px}.say{margin-top:103px}form{grid-area:1/1;justify-self:end;justify-content:end;margin-top:36px;max-width:calc(50% - 130px)}}
@@ -53,17 +56,7 @@ footer button{min-height:44px;padding:0;border:0;background:none;color:#cbc2b6;f
 <div class="top">
 __BACK__<h1><span>2026</span><span>阅读光谱</span></h1>
 <div class="say"><p>__SAY__</p><p>灵感取自 Hilma af Klint 的画《祭坛画 1 号》（1915）</p></div>
-<form id="ctl">
-<fieldset><legend>排列方式</legend>
-<label><input type="radio" name="sort" id="s-color" value="color" checked><span>光谱</span></label>
-<label><input type="radio" name="sort" id="s-month" value="month"><span>月份</span></label>
-<label><input type="radio" name="sort" id="s-star" value="star"><span>评分</span></label></fieldset>
-<fieldset><legend>类别</legend>
-<label><input type="radio" name="kind" id="k-all" value="" checked><span>全部</span></label>
-<label><input type="radio" name="kind" id="k-fic" value="虚构"><span>虚构</span></label>
-<label><input type="radio" name="kind" id="k-non" value="非虚构"><span>非虚构</span></label></fieldset>
-</form>
-<svg id="altar" tabindex="0" role="slider" aria-valuemin="1" aria-label="光谱，每一格是一本书。左右键换颜色，上下键换深浅，回车跳到这本书"></svg>
+__TOOLS__<svg id="altar" tabindex="0" role="slider" aria-valuemin="1" aria-label="光谱，每一格是一本书。左右键换颜色，上下键换深浅，回车跳到这本书"></svg>
 <a id="tip" href="#out" tabindex="-1" hidden></a>
 </div>
 <main id="out"></main>
@@ -147,7 +140,7 @@ const sweep=()=>{let t0;const f=t=>{if(!intro)return;t0??=t;const p=Math.min(1,(
 const deep=(a,b)=>b.l-a.l;
 const draw=()=>{
 cols=size();wide=out.clientWidth;
-const f=new FormData(ctl),k=f.get('kind'),sort=f.get('sort'),L=B.filter(b=>!k||b.k===k);
+const f=new FormData(ctl),k=f.get('kind'),sort=f.get('sort')||'color',L=B.filter(b=>!k||b.k===k);
 const lit=L.filter(b=>b.c&&tint(b)).sort((a,b)=>a.h-b.h),grey=L.filter(b=>b.c&&!tint(b)).sort((a,b)=>a.l-b.l),none=L.filter(b=>!b.c);
 const g=pour(grey,split(lit));
 // 9 列时上下一一对应：光谱的每一列就是书墙的那一列
