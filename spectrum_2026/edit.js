@@ -40,16 +40,27 @@ const canvas=(width,height)=>Object.assign(document.createElement('canvas'),{wid
 /** 主色，算法和 build.py 的 main_color 一样；px 是缩到 60×90 之后的 RGBA */
 export const colour=px=>{
 const N=px.length/4,lin=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4,mid=a=>{const s=[...a].sort((x,y)=>x-y),h=s.length>>1;return s.length%2?s[h]:(s[h-1]+s[h])/2};
-const lab=Array.from({length:N},(_,i)=>{const r=lin(px[i*4]),g=lin(px[i*4+1]),b=lin(px[i*4+2]);
+const toLab=(R,G,B)=>{const r=lin(R),g=lin(G),b=lin(B);
 const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
-return[.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]});
+return[.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]},lab=Array.from({length:N},(_,i)=>toLab(px[i*4],px[i*4+1],px[i*4+2]));
 const dist=(p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2,best=(n,f)=>{let k=0,v=f(0);for(let i=1;i<n;i++){const w=f(i);if(w>v){v=w;k=i}}return k};
 const M=mid(lab.map(p=>p[0]));let c=[lab[best(N,i=>-Math.abs(lab[i][0]-M))]],g;
 while(c.length<6)c.push(lab[best(N,i=>Math.min(...c.map(k=>dist(lab[i],k))))]);
 for(let t=0;t<15;t++){g=lab.map(p=>best(6,k=>-dist(p,c[k])));c=c.map((old,k)=>{let n=0,s=[0,0,0];g.forEach((x,i)=>{if(x===k){n++;for(let j=0;j<3;j++)s[j]+=lab[i][j]}});return n?s.map(v=>v/n):old})}
 const share=c.map((_,k)=>g.filter(x=>x===k).length/N),k=best(6,k=>share[k]*(.35+Math.min(Math.hypot(c[k][1],c[k][2])/.1,1)));
-const even=x=>x%1===.5?2*Math.round(x/2):Math.round(x),rgb=[0,1,2].map(j=>even(mid(g.flatMap((x,i)=>x===k?[px[i*4+j]]:[]))));
-const v=.2126*lin(rgb[0])+.7152*lin(rgb[1])+.0722*lin(rgb[2]),fix=(x,n)=>+x.toFixed(n),[L,x,y]=c[k];
+const even=x=>x%1===.5?2*Math.round(x/2):Math.round(x),fix=(x,n)=>+x.toFixed(n),pick=ok=>[0,1,2].map(j=>even(mid(lab.flatMap((_,i)=>ok(i)?[px[i*4+j]]:[]))));
+let rgb=pick(i=>g[i]===k),[L,x,y]=c[k];const look=toLab(...rgb);
+// 这一组的平均色和实际显示的颜色都看得出颜色，才算有颜色
+const tint=p=>{const l=fix(p[0],3),q=fix(Math.hypot(p[1],p[2]),3);return q>=.025||q>=.012&&l>.33&&l<.98};
+// 主色是黑白灰时，改用封面上最显眼的颜色：颜色越淡，要占的面积越大
+if(!tint(look)||!tint(c[k])){[L,x,y]=look;
+const C=lab.map(p=>Math.hypot(p[1],p[2])),H=lab.map(p=>Math.floor((Math.atan2(p[2],p[1])*180/Math.PI+360)%360));
+for(const[least,part]of[[.05,.008],[.022,.06],[.015,.08]]){
+const w=Array(360).fill(0);C.forEach((v,i)=>{if(v>least)w[H[i]]+=v});
+const top=best(360,t=>{let s=0;for(let j=-20;j<=20;j++)s+=w[(t+j+360)%360];return s}),near=i=>C[i]>least&&Math.abs((H[i]-top+540)%360-180)<=20;
+if(lab.filter((_,i)=>near(i)).length<part*N)continue;
+const c=pick(near),p=toLab(...c);if(tint(p)){rgb=c;[L,x,y]=p;break}}}
+const v=.2126*lin(rgb[0])+.7152*lin(rgb[1])+.0722*lin(rgb[2]);
 return{c:'#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join(''),d:+(1.05/(v+.05)>=(v+.05)/.05),l:fix(L,3),q:fix(Math.hypot(x,y),3),h:fix(((Math.atan2(y,x)*180/Math.PI-8)%360+360)%360,1)}};
 
 let word='',style;

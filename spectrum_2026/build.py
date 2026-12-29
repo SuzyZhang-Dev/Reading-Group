@@ -27,8 +27,23 @@ def oklab(rgb):
     l=c@np.array([[.4122214708,.2119034982,.0883024619],[.5363325363,.6806995451,.2817188376],[.0514459929,.1073969566,.6299787005]])
     return np.cbrt(l)@np.array([[.2104542553,1.9779984951,.0259040371],[.793617785,-2.428592205,.7827717662],[-.0040720468,.4505937099,-.808675766]])
 
+def tint(l,q):
+    """看得出颜色：近黑、近白和灰都不算"""
+    return q>=.025 or q>=.012 and .33<l<.98
+
+def accent(px,lab):
+    """黑白灰封面上最显眼的一块颜色：颜色越淡，要占的面积越大"""
+    C=np.hypot(lab[:,1],lab[:,2]);h=(np.degrees(np.arctan2(lab[:,2],lab[:,1]))%360).astype(int)%360
+    for least,part in((.05,.008),(.022,.06),(.015,.08)):
+        m=C>least
+        w=np.bincount(h[m],C[m],360);top=int(np.argmax([w[np.arange(k-20,k+21)%360].sum() for k in range(360)]))
+        near=m&(abs((h-top+180)%360-180)<=20)
+        if near.mean()<part: continue
+        rgb=np.median(px[near],0).round();L,x,y=oklab(rgb[None])[0]
+        if tint(round(L,3),round(np.hypot(x,y),3)): return rgb
+
 def main_color(im):
-    """聚成 6 色，按面积选主色；有彩色的权重高于黑白灰"""
+    """聚成 6 色，按面积选主色；有彩色的权重高于黑白灰。主色是黑白灰时，改用封面上的点缀色"""
     px=np.asarray(im.resize((60,90))).reshape(-1,3).astype(float);lab=oklab(px)
     c=[lab[np.argmin(abs(lab[:,0]-np.median(lab[:,0])))]]
     for _ in range(5): c.append(lab[np.argmax(np.min([((lab-k)**2).sum(1) for k in c],0))])
@@ -38,7 +53,11 @@ def main_color(im):
         c=np.array([lab[g==i].mean(0) if (g==i).any() else c[i] for i in range(6)])
     share=np.bincount(g,minlength=6)/len(g);C=np.hypot(c[:,1],c[:,2])
     i=int(np.argmax(share*(.35+np.minimum(C/.1,1))))
-    return np.median(px[g==i],0).round().astype(int),c[i]
+    rgb=np.median(px[g==i],0).round();look=oklab(rgb[None])[0]
+    # 这一组的平均色和实际显示的颜色都看得出颜色，才算有颜色
+    if all(tint(round(L,3),round(np.hypot(x,y),3)) for L,x,y in(look,c[i])): return rgb.astype(int),c[i]
+    a=accent(px,lab)
+    return (rgb.astype(int),look) if a is None else (a.astype(int),oklab(a[None])[0])
 
 def month(v):
     if hasattr(v,"month"): return v.month
@@ -107,7 +126,7 @@ def person(p):
     who="，".join(x for x in(f"作者来自 {len(lands)} 个国家和地区"+("" if women else "。") if lands else "",f"<span>其中有 {len(women)} 位女作家。</span>" if women else "") if x)
     js=lambda L:json.dumps(L,ensure_ascii=False).replace("<","\\u003c")
     kw=dict(NAME=H.escape(p["name"]))
-    page=fill("template.html",DATA=js(B),SAY=f"{H.escape(p['name'])}{total}。"+(f"<br>{who}" if who else ""),BACK='<a class="back" href="../">垃圾站2026</a>\n',FOOT='<footer><button type="button" id="swap">换封面</button></footer>\n',LIVE=(D/"live.js").read_text().strip(),SLUG=p["slug"],**kw)
+    page=fill("template.html",DATA=js(B),SAY=f"{H.escape(p['name'])}{total}。"+(f"<br>{who}" if who else ""),BACK='<a class="back" href="../">垃圾站2026</a>\n',FOOT='<footer><button type="button" id="save">存成长图</button><button type="button" id="swap">换封面</button></footer>\n',LIVE=(D/"live.js").read_text().strip(),SLUG=p["slug"],**kw)
     (out/"index.html").write_text(re.sub(r'<meta name="claude:search".*?>\n?',"",page))
     more=src/"线上封面";new=json.loads((more/"目录.json").read_text()) if (more/"目录.json").exists() else {}
     solo=[{**b,"i":data[b["n"]]} if b["n"] in data else b for b in B]
@@ -118,9 +137,8 @@ def person(p):
     print(f"{p['name']}：{total}，{len(lands)} 个国家和地区，{len(women)} 位女作家；缺 {len(miss)} 张封面")
     for b in miss: print(f"  {b['n']}.jpg  {b['t']}")
     # 入口页的色带：有颜色的按色相，后面接黑、灰、白
-    tint=lambda b:b["q"]>=.025 or b["q"]>=.012 and .33<b["l"]<.98
     C=[b for b in solo if "c" in b]
-    return dict(total=total,strip=[b["c"] for b in sorted(filter(tint,C),key=lambda b:b["h"])]+[b["c"] for b in sorted((b for b in C if not tint(b)),key=lambda b:b["l"])])
+    return dict(total=total,strip=[b["c"] for b in sorted((b for b in C if tint(b["l"],b["q"])),key=lambda b:b["h"])]+[b["c"] for b in sorted((b for b in C if not tint(b["l"],b["q"])),key=lambda b:b["l"])])
 
 people=json.loads((D/"people.json").read_text());cache=D/"people/summary.json"
 known=json.loads(cache.read_text()) if cache.exists() else {}
@@ -136,5 +154,5 @@ def row(p):
     if not k: return f'<li class="wait"><div><div class="who"><h2>{name}</h2><p>书单还没到</p></div></div></li>'
     n=len(k["strip"]);bars="".join(f'<path fill="{c}" d="M{i} 0h1.05v1h-1.05z"/>' for i,c in enumerate(k["strip"]))
     return f'<li><a href="{p["slug"]}/"><div class="who"><h2>{name}</h2><p>{k["total"]}</p></div><svg viewBox="0 0 {n} 1" preserveAspectRatio="none" aria-hidden="true">{bars}</svg></a></li>'
-shutil.copy(D/"edit.js",OUT/"edit.js")
+for f in("edit.js","save.js"): shutil.copy(D/f,OUT/f)
 (OUT/"index.html").write_text(fill("hub.html",ROWS="\n".join(map(row,people))))

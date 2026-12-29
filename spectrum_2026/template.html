@@ -47,7 +47,8 @@ article p{font-size:13px;line-height:1.5;margin:0;overflow-wrap:anywhere;word-br
 .blank h3{font-size:17px;font-weight:800;line-height:1.35;margin:0;color:#f5efe0}
 .none p:first-of-type{margin-top:12px}
 footer{padding:22px max(16px,2.5vw) 30px}
-#swap{min-height:44px;padding:0;border:0;background:none;color:#cbc2b6;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}#swap:hover{color:#f5efe0}#swap:focus-visible{outline:3px solid #a99bd6;outline-offset:3px}
+footer{display:flex;gap:24px}
+footer button{min-height:44px;padding:0;border:0;background:none;color:#cbc2b6;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}footer button:hover{color:#f5efe0}footer button:focus-visible{outline:3px solid #a99bd6;outline-offset:3px}
 </style></head><body>
 <div class="top">
 __BACK__<h1><span>2026</span><span>阅读光谱</span></h1>
@@ -73,7 +74,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 // 电脑上固定 9 列；窄屏放不下就按每列约 175 像素减少
 const size=()=>{const w=out.clientWidth;return w>=1150?9:Math.max(2,Math.round(w/175))};
-// 看得出颜色的按色相分列；近黑、纯灰和近白的接在它们下面
+// 看得出颜色的按色相分列；真正的黑白灰没有色相，按深浅插进各列
 const tint=b=>b.q>=.025||b.q>=.012&&b.l>.33&&b.l<.98;
 let cols=0,wide=0;
 // 估算每格高度，只用来分列；真正的高度由浏览器排
@@ -148,14 +149,14 @@ const draw=()=>{
 cols=size();wide=out.clientWidth;
 const f=new FormData(ctl),k=f.get('kind'),sort=f.get('sort'),L=B.filter(b=>!k||b.k===k);
 const lit=L.filter(b=>b.c&&tint(b)).sort((a,b)=>a.h-b.h),grey=L.filter(b=>b.c&&!tint(b)).sort((a,b)=>a.l-b.l),none=L.filter(b=>!b.c);
-const g=split(lit);
+const g=pour(grey,split(lit));
 // 9 列时上下一一对应：光谱的每一列就是书墙的那一列
-build((cols===C?g:Array.from({length:C},(_,c)=>lit.slice(Math.round(c*lit.length/C),Math.round((c+1)*lit.length/C)))).map(c=>[...c].sort(deep)));
+const nine=cols===C?g:Array.from({length:C},(_,c)=>lit.slice(Math.round(c*lit.length/C),Math.round((c+1)*lit.length/C)));
+if(cols!==C)for(const b of grey)nine.reduce((m,c)=>c.length<m.length?c:m).push(b);
+build(nine.map(c=>[...c].sort(deep)));
 if(sort==='color'){
 // 宽屏：左红右紫，每列由浅到深。窄屏列太少，改为从上到下走完光谱
-const flow=cols>3?g.map(c=>[...c].sort(deep)):pour(lit);
-// 彩色由浅入深，接到黑，再经过灰亮回白
-out.innerHTML=wall(pour([...none,...grey],flow));
+out.innerHTML=wall(pour(none,cols>3?g.map(c=>[...c].sort(deep)):pour([...lit,...grey])));
 }else{
 const o=new Map([...lit,...grey,...none].map((b,i)=>[b,i]));
 out.innerHTML=wall(pour([...L].sort((a,b)=>(sort==='month'?(a.m||13)-(b.m||13):b.s-a.s)||o.get(a)-o.get(b))));
