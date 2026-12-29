@@ -117,6 +117,7 @@ def person(p):
         if "国家" in x: b["a"]=f"[{x['国家']}]"+re.sub(r"^\[.+?\]","",b["a"])
     full=sum(b["w"]>0 for b in B)>=.9*len(B);words=round(sum(b.pop("w") for b in B)) if full else 0  # 字数没填全就不报总数
     women={x for b in B if b.pop("g")=="女" for x in authors(b["a"]) if x}-set(p.get("men",[]))
+    if p.get("women") is False: women=set()   # 性别核不准的，页面上不报女作家人数
     lands={x for b in B for x in re.findall(r"\[(.+?)\]",b["a"])}
     out=OUT/p["slug"];shutil.rmtree(out/"covers",ignore_errors=True);(out/"covers").mkdir(parents=True)
     data={}
@@ -138,7 +139,7 @@ def person(p):
     pick=lambda name,legend,L:f"<fieldset><legend>{legend}</legend>\n"+"\n".join(f'<label><input type="radio" name="{name}" id="{i}" value="{v}"{"" if j else " checked"}><span>{t}</span></label>' for j,(i,v,t) in enumerate(L))+"</fieldset>\n"
     sorts=[("s-color","color","光谱")]+[("s-month","month","月份")]*any(b["m"] for b in B)+[("s-star","star","评分")]*any(b["s"] for b in B)
     tools=(pick("sort","排列方式",sorts) if len(sorts)>1 else "")+(pick("kind","类别",[("k-all","","全部"),("k-fic","虚构","虚构"),("k-non","非虚构","非虚构")]) if len({b["k"] for b in B})>1 else "")
-    kw=dict(NAME=H.escape(p["name"]),TOOLS=f'<form id="ctl">\n{tools}</form>\n' if tools else '<form id="ctl" hidden></form>\n')
+    kw=dict(TODO="" if p.get("blank") else "<p>封面待补（${b.n} 号）</p>",NAME=H.escape(p["name"]),TOOLS=f'<form id="ctl">\n{tools}</form>\n' if tools else '<form id="ctl" hidden></form>\n')
     page=fill("template.html",DATA=js(B),SAY=f"{H.escape(p['name'])}{total}。"+(f"<br>{who}" if who else ""),BACK='<a class="back" href="../">垃圾站2026</a>\n',FOOT='<footer><button type="button" id="save">存成长图</button><button type="button" id="swap">换封面</button></footer>\n',LIVE=(D/"live.js").read_text().strip(),SLUG=p["slug"],**kw)
     (out/"index.html").write_text(re.sub(r'<meta name="claude:search".*?>\n?',"",page))
     more=src/"线上封面";new=json.loads((more/"目录.json").read_text()) if (more/"目录.json").exists() else {}
@@ -147,7 +148,7 @@ def person(p):
         if x:=new.get(str(b["n"])): b.update({k:x[k] for k in "cdlqhr"},i="data:image/jpeg;base64,"+base64.b64encode((more/f"{b['n']}.jpg").read_bytes()).decode())
     (src/"单页版.html").write_text(fill("template.html",DATA=js(solo),SAY=f"{total}。"+(f"<br>{who}" if who else ""),BACK="",FOOT="",LIVE="start();",**kw))
     miss=[b for b in B if "c" not in b]
-    print(f"{p['name']}：{total}，{len(lands)} 个国家和地区，{len(women)} 位女作家；缺 {len(miss)} 张封面")
+    print(f"{p['name']}：{total}，{len(lands)} 个国家和地区{f"，{len(women)} 位女作家" if women else ""}；缺 {len(miss)} 张封面")
     for b in miss: print(f"  {b['n']}.jpg  {b['t']}")
     # 入口页的色带：有颜色的按色相，后面接黑、灰、白
     C=[b for b in solo if "c" in b]

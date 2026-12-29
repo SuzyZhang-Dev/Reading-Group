@@ -76,7 +76,7 @@ const high=b=>{const c=out.clientWidth/cols,w=c*.76;return c*.12+w*(b.r||1.45)+5
 const meta=b=>[b.m&&b.m+' 月',b.s&&b.s+' 星'].filter(Boolean).join('，');
 const tile=(b,i)=>{const m=`<p>${esc(b.a).replace(/[·\]]/g,'$&<wbr>')}</p><p>${meta(b)}</p>`;
 return b.c?`<article id="b${b.n}" class="${b.d?'dark':'lite'}" style="background:${b.c}"><img src="${b.i}" width="400" height="${Math.round(400*b.r)}" alt="《${esc(b.t)}》封面" loading="${i<3?'eager':'lazy'}" decoding="async"><h3>${esc(b.t)}</h3>${m}</article>`
-:`<article id="b${b.n}" class="none"><div class="blank"><h3>${esc(b.t)}</h3></div>${m}<p>封面待补（${b.n} 号）</p></article>`};
+:`<article id="b${b.n}" class="none"><div class="blank"><h3>${esc(b.t)}</h3></div>${m}__TODO__</article>`};
 // 瀑布：依次放进最短的一列；g 是已经排好的列，接着往下放
 const pour=(L,g=Array.from({length:cols},()=>[]))=>{const H=g.map(c=>c.reduce((s,b)=>s+high(b),0));for(const b of L){const i=H.indexOf(Math.min(...H));g[i].push(b);H[i]+=high(b)}return g};
 // 分光：保持从左到右的顺序，切成高度最接近的几列

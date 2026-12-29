@@ -26,7 +26,8 @@ html=(D/"单页版.html").read_text()
 # 图片里按钮点不了，所以不画；另外把页面高度记下来
 html=html.replace("</body>","<style>#ctl{display:none!important}</style><script>addEventListener('load',()=>setTimeout(()=>{document.body.dataset.h=Math.floor(document.getElementById('out').getBoundingClientRect().bottom+scrollY)},1500))</script></body>",1)
 assert "dataset.h" in html
-for name,w,scale in(("长图-横版9列",1440,2),("长图-手机4列",720,1.5)):
+many=len(re.findall(r'"n": \d+',html))>160   # 和 save.js 一样：书太多时手机版排 6 列
+for name,w,scale in(("长图-横版9列",1440,2),("长图-手机6列",1050,1.5) if many else ("长图-手机4列",720,1.5)):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         (Path(tmp)/"p.html").write_text(html)
         h=int(re.search(r'data-h="(\d+)"',chrome(tmp,f"--window-size={w},1200","--dump-dom")).group(1))

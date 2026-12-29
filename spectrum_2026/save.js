@@ -14,7 +14,8 @@ const CSS=`
 .lp .view{max-height:52dvh;overflow:auto;margin:0 0 18px;background:#0a0607}
 .lp .view img{display:block;width:100%;height:auto;-webkit-touch-callout:default}
 .lp [hidden]{display:none!important}`;
-const KIND={wide:{w:1440,scale:2,label:'横版 9 列',file:'横版'},tall:{w:720,scale:1.5,label:'手机 4 列',file:'手机版'}};
+// 图最高 16384 像素。书太多时手机版排 4 列会被压得很窄，字看不清，改排 6 列
+const kinds=n=>({wide:{w:1440,scale:2,label:'横版 9 列',file:'横版'},tall:n>160?{w:1050,scale:1.5,label:'手机 6 列',file:'手机版'}:{w:720,scale:1.5,label:'手机 4 列',file:'手机版'}});
 const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild},nap=t=>new Promise(r=>setTimeout(r,t));
 const touch=matchMedia('(pointer:coarse)').matches;
 let style;
@@ -39,8 +40,8 @@ while(!doc.querySelector('link[media=all]'))await nap(50);
 const t=doc.body.innerText;await Promise.all([['400 13px',t],['500 14px',t],['800 52px',doc.querySelector('h1').textContent]].map(([a,b])=>doc.fonts.load(`${a} "Noto Sans SC"`,b)))})().catch(()=>{})]);
 return{win,doc}};
 
-const paint=async(kind,over,alive,tell)=>{
-const{w,scale}=KIND[kind],f=document.createElement('iframe');let cv;
+const paint=async({w,scale},over,alive,tell)=>{
+const f=document.createElement('iframe');let cv;
 const go=()=>{if(!alive())throw Error('stop')};
 try{
 const{win,doc}=await lay(w,over,f);go();
@@ -87,6 +88,7 @@ return{blob,w:cv.width,h:cv.height}
 }finally{f.parentElement?.remove();if(cv)cv.width=cv.height=0}};
 
 export default({name,over})=>{
+const KIND=kinds(document.querySelectorAll('#out article').length);
 document.head.append(style??=el(`<style>${CSS}</style>`));
 const d=el(`<dialog class="lp" aria-labelledby="lph"><h2 id="lph">存成长图</h2><div class="row two" role="group" aria-label="版式">${Object.entries(KIND).map(([k,v])=>`<button type="button" class="act" value="${k}">${v.label}</button>`).join('')}</div>
 <p class="tell" role="status"></p><div class="view" tabindex="0" aria-label="预览" hidden><img alt="长图预览"></div>
@@ -98,7 +100,7 @@ const show=async k=>{
 const id=++turn;now=k;d.querySelectorAll('.two button').forEach(b=>b.setAttribute('aria-pressed',b.value===k));
 for(const e of[view,down,share,again])e.hidden=true;tell.classList.remove('bad');tell.textContent='正在排版';
 try{
-const p=made[k]??=await paint(k,over,()=>id===turn,t=>{if(id===turn)tell.textContent=t});if(id!==turn)return;
+const p=made[k]??=await paint(KIND[k],over,()=>id===turn,t=>{if(id===turn)tell.textContent=t});if(id!==turn)return;
 const file=new File([p.blob],`${name}-2026阅读光谱${part&&'-'+part}-${KIND[k].file}.jpg`,{type:'image/jpeg'});
 // 微信里长按只认 data 地址的图
 p.url??=touch?await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(p.blob)}):URL.createObjectURL(p.blob);if(id!==turn)return;
