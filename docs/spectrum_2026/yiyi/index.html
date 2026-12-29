@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>壹壹 · 2026阅读光谱</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;800&display=swap" media="print" onload="this.media='all'">
+<style>
+/* 中文字体里没有 ş ğ 这类字母，改用系统的西文字体 */
+@font-face{font-family:Ext;src:local("Helvetica Neue"),local("Segoe UI"),local("Roboto"),local("Arial");unicode-range:U+100-24F,U+1E00-1EFF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:#0a0607;color:#f5efe0;font:16px/1.55 Ext,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+.top{--x:max(16px,2.5vw);position:relative;display:grid;grid-template-columns:100%}
+#altar{grid-area:1/1;display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#altar:focus{outline:0}#altar:focus-visible{outline:3px solid #a99bd6;outline-offset:-3px}
+h1,.say,form{position:relative;justify-self:start;align-self:start}
+h1{grid-area:1/1;font-size:44px;font-weight:800;line-height:1.05;margin:28px 0 0 var(--x)}
+.back{grid-area:1/1;position:relative;z-index:1;justify-self:start;align-self:start;margin-left:var(--x);padding:6px 14px 4px 0;font-size:14px;line-height:20px;color:#cbc2b6;text-underline-offset:4px}
+.back:hover{color:#f5efe0}.back:focus-visible{outline:3px solid #a99bd6}
+h1 span{display:block}.say span{display:inline-block}
+.say{grid-area:2/1;margin:14px var(--x) 0;color:#cbc2b6}
+.say p{margin:0;word-break:keep-all;text-wrap:balance}
+.say p+p{margin-top:10px;font-size:14px}
+form{grid-area:3/1;display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px var(--x) 14px}
+form[hidden]{display:none}
+label span{padding:0 9px}
+@media(min-width:600px){h1{font-size:52px}h1 span{display:inline-block}.say{grid-area:1/1;margin-top:95px}form{grid-area:2/1;gap:8px 20px}label span{padding:0 14px}}
+@media(min-width:1000px){h1{margin-top:36px}.say{margin-top:103px}form{grid-area:1/1;justify-self:end;justify-content:end;margin-top:36px;max-width:calc(50% - 130px)}}
+fieldset{border:0;margin:0;padding:0;display:flex}
+legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+label{position:relative;cursor:pointer}
+input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+label span{display:flex;align-items:center;min-height:44px;color:#cbc2b6}
+input:checked+span{background:#f5efe0;color:#0a0607;font-weight:500}
+input:focus-visible+span{outline:3px solid #a99bd6;outline-offset:2px}
+#tip{position:absolute;z-index:5;gap:12px;width:264px;padding:12px;transform:translateX(-50%);text-decoration:none;box-shadow:0 6px 24px #0009}
+#tip:not([hidden]){display:flex}
+#tip img{width:76px;height:auto;align-self:start;box-shadow:0 1px 8px #0004}
+#tip h3{margin-top:0}#tip p{font-size:13px;line-height:1.5;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+#tip .go{display:none;margin-top:6px;font-weight:500;text-decoration:underline}#tip.touch .go{display:block}
+.wall{display:flex;align-items:stretch}
+.wall>div{flex:1 1 0;display:flex;flex-direction:column}
+article{flex:1 0 auto;padding:12% 12% 18px;scroll-margin-top:12vh}
+article img,.blank{display:block;width:100%;height:auto;box-shadow:0 1px 8px #0004}
+h3{font-size:14px;font-weight:500;line-height:1.4;margin:12px 0 2px;overflow-wrap:anywhere;text-wrap:balance}
+article p{font-size:13px;line-height:1.5;margin:0;overflow-wrap:anywhere;word-break:keep-all}
+.dark{color:#fff}.lite{color:#000}
+.hit img{outline:4px solid currentColor;outline-offset:4px}
+.none{color:#cbc2b6;flex-grow:0}
+.blank{aspect-ratio:1/1.45;border:1px solid #4a4a4a;padding:12px;box-shadow:none;overflow:hidden}
+.blank h3{font-size:17px;font-weight:800;line-height:1.35;margin:0;color:#f5efe0}
+.none p:first-of-type{margin-top:12px}
+footer{padding:22px max(16px,2.5vw) 30px}
+footer{display:flex;gap:24px}
+footer button{min-height:44px;padding:0;border:0;background:none;color:#cbc2b6;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}footer button:hover{color:#f5efe0}footer button:focus-visible{outline:3px solid #a99bd6;outline-offset:3px}
+</style></head><body>
+<div class="top">
+<a class="back" href="../">垃圾站2026</a>
+<h1><span>2026</span><span>阅读光谱</span></h1>
+<div class="say"><p>壹壹读完 82 本书。<br>作者来自 11 个国家和地区，<span>其中有 34 位女作家。</span></p><p>灵感取自 Hilma af Klint 的画《祭坛画 1 号》（1915）</p></div>
+<form id="ctl">
+<fieldset><legend>排列方式</legend>
+<label><input type="radio" name="sort" id="s-color" value="color" checked><span>光谱</span></label>
+<label><input type="radio" name="sort" id="s-month" value="month"><span>月份</span></label>
+<label><input type="radio" name="sort" id="s-star" value="star"><span>评分</span></label></fieldset>
+<fieldset><legend>类别</legend>
+<label><input type="radio" name="kind" id="k-all" value="" checked><span>全部</span></label>
+<label><input type="radio" name="kind" id="k-fic" value="虚构"><span>虚构</span></label>
+<label><input type="radio" name="kind" id="k-non" value="非虚构"><span>非虚构</span></label></fieldset>
+</form>
+<svg id="altar" tabindex="0" role="slider" aria-valuemin="1" aria-label="光谱，每一格是一本书。左右键换颜色，上下键换深浅，回车跳到这本书"></svg>
+<a id="tip" href="#out" tabindex="-1" hidden></a>
+</div>
+<main id="out"></main>
+<footer><button type="button" id="save">存成长图</button><button type="button" id="swap">换封面</button></footer>
+<script>{
+const B=[{"n": 1, "m": 1, "t": "女性与社会权力系统", "a": "[中]欧阳洁", "k": "非虚构", "s": 4, "w": 0, "i": "covers/1.jpg", "c": "#fdfeb7", "r": 1.468, "d": 0, "l": 0.976, "q": 0.071, "h": 100.1}, {"n": 2, "m": 1, "t": "巴赫传", "a": "[西]拉蒙·安德烈斯", "k": "非虚构", "s": 3, "w": 0, "i": "covers/2.jpg", "c": "#d4b491", "r": 1.4, "d": 0, "l": 0.789, "q": 0.06, "h": 61.3}, {"n": 3, "m": 1, "t": "女权主义在中国的翻译历程", "a": "[美]王政；高彦颐", "k": "非虚构", "s": 5, "w": 0, "i": "covers/3.jpg", "c": "#e7eee6", "r": 1.506, "d": 0, "l": 0.94, "q": 0.012, "h": 130.2}, {"n": 4, "m": 1, "t": "萧翁谈乐", "a": "[爱]萧伯纳", "k": "非虚构", "s": 4, "w": 0, "i": "covers/4.jpg", "c": "#416e27", "r": 1.374, "d": 1, "l": 0.486, "q": 0.112, "h": 127.5}, {"n": 5, "m": 1, "t": "马勒和1910年的世界", "a": "[英]斯蒂芬·约翰逊", "k": "非虚构", "s": 4, "w": 0, "i": "covers/5.jpg", "c": "#f2e4d7", "r": 1.778, "d": 0, "l": 0.921, "q": 0.023, "h": 59.2}, {"n": 6, "m": 1, "t": "激情精神：阿尔玛·马勒的一生", "a": "[英]凯特·黑斯特", "k": "非虚构", "s": 5, "w": 0, "i": "covers/6.jpg", "c": "#e93e8a", "r": 1.403, "d": 0, "l": 0.634, "q": 0.208, "h": 350.0}, {"n": 7, "m": 1, "t": "极简音乐史", "a": "[日]冈田晓生", "k": "非虚构", "s": 5, "w": 0, "i": "covers/7.jpg", "c": "#402621", "r": 1.55, "d": 1, "l": 0.305, "q": 0.051, "h": 21.2}, {"n": 8, "m": 1, "t": "昂贵的和平", "a": "[中]吉辰", "k": "非虚构", "s": 3, "w": 0, "i": "covers/8.jpg", "c": "#cb503e", "r": 1.423, "d": 0, "l": 0.59, "q": 0.156, "h": 23.2}, {"n": 9, "m": 2, "t": "不与天下州府同", "a": "[中]黄博", "k": "非虚构", "s": 4, "w": 0, "i": "covers/9.jpg", "c": "#eddbc3", "r": 1.438, "d": 0, "l": 0.898, "q": 0.037, "h": 67.2}, {"n": 10, "m": 2, "t": "被统治的艺术", "a": "[加]宋怡明", "k": "非虚构", "s": 5, "w": 0, "i": "covers/10.jpg", "c": "#e12518", "r": 1.442, "d": 1, "l": 0.581, "q": 0.219, "h": 21.5}, {"n": 11, "m": 2, "t": "小王子", "a": "[法]圣埃克絮佩里", "k": "虚构", "s": 4, "w": 0, "i": "covers/11.jpg", "c": "#e4ca99", "r": 1.377, "d": 0, "l": 0.849, "q": 0.07, "h": 75.1}, {"n": 12, "m": 2, "t": "爱玛", "a": "[英]简·奥斯丁", "k": "虚构", "s": 3, "w": 0, "i": "covers/12.jpg", "c": "#ea6349", "r": 1.42, "d": 0, "l": 0.665, "q": 0.173, "h": 24.7}, {"n": 13, "m": 2, "t": "我不想知道的事", "a": "[英]德博拉·利维", "k": "非虚构", "s": 2, "w": 0, "i": "covers/13.jpg", "c": "#254097", "r": 1.515, "d": 1, "l": 0.406, "q": 0.145, "h": 258.7}, {"n": 14, "m": 3, "t": "民族-国家与暴力", "a": "[英]安东尼·吉登斯", "k": "非虚构", "s": 3, "w": 0, "i": "covers/14.jpg", "c": "#e26d70", "r": 1.443, "d": 0, "l": 0.673, "q": 0.145, "h": 12.2}, {"n": 15, "m": 3, "t": "进烤箱的好日子", "a": "[中]李佳颖", "k": "非虚构", "s": 4, "w": 0, "i": "covers/15.jpg", "c": "#fff220", "r": 1.462, "d": 0, "l": 0.938, "q": 0.193, "h": 97.7}, {"n": 16, "m": 3, "t": "论老年", "a": "[法]西蒙娜·德·波伏瓦", "k": "非虚构", "s": 5, "w": 0, "i": "covers/16.jpg", "c": "#d34d3a", "r": 1.427, "d": 0, "l": 0.603, "q": 0.159, "h": 22.8}, {"n": 17, "m": 3, "t": "被冻住的女人", "a": "[法]安妮·埃尔诺", "k": "非虚构", "s": 5, "w": 0, "i": "covers/17.jpg", "c": "#e19191", "r": 1.54, "d": 0, "l": 0.738, "q": 0.097, "h": 11.7}, {"n": 18, "m": 3, "t": "看见中国村镇", "a": "[中]赵玉顺；袁贞贞", "k": "非虚构", "s": 4, "w": 0, "i": "covers/18.jpg", "c": "#90492b", "r": 1.45, "d": 1, "l": 0.494, "q": 0.1, "h": 35.4}, {"n": 19, "m": 3, "t": "每天学点时间整理术", "a": "[美]马克·伍兹", "k": "非虚构", "s": 3, "w": 0, "i": "covers/19.jpg", "c": "#fbd375", "r": 1.415, "d": 0, "l": 0.882, "q": 0.122, "h": 78.8}, {"n": 20, "m": 3, "t": "美的情绪：西洋画派十二讲", "a": "[中]丰子恺", "k": "非虚构", "s": 3, "w": 0, "i": "covers/20.jpg", "c": "#e1ccb5", "r": 1.397, "d": 0, "l": 0.858, "q": 0.039, "h": 67.4}, {"n": 21, "m": 4, "t": "羞耻", "a": "[法]安妮·埃尔诺", "k": "非虚构", "s": 5, "w": 0, "i": "covers/21.jpg", "c": "#7e8abd", "r": 1.545, "d": 0, "l": 0.642, "q": 0.077, "h": 265.9}, {"n": 22, "m": 4, "t": "乐之教养", "a": "[日]松田亚有子", "k": "非虚构", "s": 5, "w": 0, "i": "covers/22.jpg", "c": "#c22b31", "r": 1.512, "d": 1, "l": 0.535, "q": 0.187, "h": 16.5}, {"n": 23, "m": 4, "t": "制度与组织", "a": "[美]W.理查德·斯科特", "k": "非虚构", "s": 3, "w": 0, "i": "covers/23.jpg", "c": "#416269", "r": 1.415, "d": 1, "l": 0.471, "q": 0.044, "h": 183.0}, {"n": 24, "m": 4, "t": "和语言漫步的日记", "a": "[日]多和田叶子", "k": "非虚构", "s": 4, "w": 0, "i": "covers/24.jpg", "c": "#ee404a", "r": 1.712, "d": 0, "l": 0.632, "q": 0.21, "h": 14.7}, {"n": 25, "m": 4, "t": "迷失", "a": "[法]安妮·埃尔诺", "k": "非虚构", "s": 4, "w": 0, "i": "covers/25.jpg", "c": "#de9393", "r": 1.54, "d": 0, "l": 0.738, "q": 0.091, "h": 11.5}, {"n": 26, "m": 4, "t": "刺绣", "a": "[伊朗]玛赞·莎塔碧", "k": "非虚构", "s": 4, "w": 0, "i": "covers/26.jpg", "c": "#e60127", "r": 1.18, "d": 1, "l": 0.571, "q": 0.223, "h": 17.7}, {"n": 27, "m": 5, "t": "模糊性的道德", "a": "[法]西蒙娜·德·波伏瓦", "k": "非虚构", "s": 4, "w": 0, "i": "covers/27.jpg", "c": "#89b96d", "r": 1.427, "d": 0, "l": 0.729, "q": 0.101, "h": 126.7}, {"n": 28, "m": 5, "t": "蒙马特遗书", "a": "[中]邱妙津", "k": "非虚构", "s": 4, "w": 0, "i": "covers/28.jpg", "c": "#030037", "r": 1.427, "d": 1, "l": 0.166, "q": 0.105, "h": 260.6}, {"n": 29, "m": 5, "t": "月光的合金", "a": "[美]露易丝·格丽克", "k": "非虚构", "s": 5, "w": 0, "i": "covers/29.jpg", "c": "#0097da", "r": 1.585, "d": 0, "l": 0.643, "q": 0.144, "h": 230.7}, {"n": 30, "m": 5, "t": "记忆的性别", "a": "[美]贺萧", "k": "非虚构", "s": 5, "w": 0, "i": "covers/30.jpg", "c": "#6f2731", "r": 1.343, "d": 1, "l": 0.384, "q": 0.098, "h": 6.3}, {"n": 31, "m": 5, "t": "母语之外的旅行", "a": "[日]多和田叶子", "k": "非虚构", "s": 4, "w": 0, "i": "covers/31.jpg", "c": "#9ad3c0", "r": 1.667, "d": 0, "l": 0.822, "q": 0.065, "h": 164.0}, {"n": 32, "m": 5, "t": "哀愁的预感", "a": "[日]吉本芭娜娜", "k": "非虚构", "s": 4, "w": 0, "i": "covers/32.jpg", "c": "#f6d9d2", "r": 1.423, "d": 0, "l": 0.94, "q": 0.021, "h": 22.8}, {"n": 33, "m": 6, "t": "差异的政治学", "a": "[日]上野千鹤子", "k": "非虚构", "s": 4, "w": 0, "i": "covers/33.jpg", "c": "#da7f88", "r": 1.43, "d": 0, "l": 0.698, "q": 0.111, "h": 6.2}, {"n": 34, "m": 6, "t": "天真与经验", "a": "[日]田中美津；上野千鹤子", "k": "非虚构", "s": 4, "w": 0, "i": "covers/34.jpg", "c": "#d6cbc7", "r": 1.481, "d": 0, "l": 0.852, "q": 0.025, "h": 7.2}, {"n": 35, "m": 6, "t": "每一句话语都坐着别的眼睛", "a": "[德]赫塔·米勒", "k": "非虚构", "s": 3, "w": 0, "i": "covers/35.jpg", "c": "#078988", "r": 1.59, "d": 0, "l": 0.573, "q": 0.097, "h": 185.3}, {"n": 36, "m": 6, "t": "波伏瓦美国纪行", "a": "[法]西蒙娜·德·波伏瓦", "k": "非虚构", "s": 5, "w": 0, "i": "covers/36.jpg", "c": "#e45e4b", "r": 1.531, "d": 0, "l": 0.644, "q": 0.17, "h": 22.2}, {"n": 37, "m": 6, "t": "房思琪的初戀樂園", "a": "[中]林奕含", "k": "非虚构", "s": 5, "w": 0, "i": "covers/37.jpg", "c": "#dac5aa", "r": 1.45, "d": 0, "l": 0.834, "q": 0.046, "h": 67.5}, {"n": 38, "m": 6, "t": "幸福蒙太奇", "a": "[美]马凌云", "k": "非虚构", "s": 3, "w": 0, "i": "covers/38.jpg", "c": "#bf401f", "r": 1.542, "d": 1, "l": 0.544, "q": 0.166, "h": 25.3}, {"n": 39, "m": 6, "t": "道德浪女", "a": "[美]珍妮·W.哈帝；朵思·伊斯顿", "k": "非虚构", "s": 4, "w": 0, "i": "covers/39.jpg", "c": "#13133a", "r": 1.423, "d": 1, "l": 0.214, "q": 0.074, "h": 270.2}, {"n": 40, "m": 6, "t": "一个男人的位置", "a": "[法]安妮·埃尔诺", "k": "非虚构", "s": 3, "w": 0, "i": "covers/40.jpg", "c": "#cfcdbc", "r": 1.452, "d": 0, "l": 0.842, "q": 0.023, "h": 92.3}, {"n": 41, "m": 7, "t": "我不相信神话", "a": "[意]奥莉娅娜·法拉奇", "k": "非虚构", "s": 4, "w": 0, "i": "covers/41.jpg", "c": "#c7908c", "r": 1.442, "d": 0, "l": 0.705, "q": 0.062, "h": 15.2}, {"n": 42, "m": 7, "t": "你喜欢马勒吗", "a": "《留声机》", "k": "非虚构", "s": 4, "w": 0, "i": "covers/42.jpg", "c": "#ab9576", "r": 1.397, "d": 0, "l": 0.678, "q": 0.045, "h": 62.3}, {"n": 43, "m": 7, "t": "冷战时代的中国战略决策", "a": "[中]牛军", "k": "非虚构", "s": 5, "w": 0, "i": "covers/43.jpg", "c": "#f9050f", "r": 1.462, "d": 0, "l": 0.618, "q": 0.238, "h": 19.8}, {"n": 44, "m": 7, "t": "你喜欢贝多芬吗", "a": "《留声机》", "k": "非虚构", "s": 4, "w": 0, "i": "covers/44.jpg", "c": "#00a0e8", "r": 1.397, "d": 0, "l": 0.67, "q": 0.148, "h": 230.6}, {"n": 45, "m": 8, "t": "空衣橱", "a": "[法]安妮·埃尔诺", "k": "非虚构", "s": 4, "w": 0, "i": "covers/45.jpg", "c": "#34a7d7", "r": 1.54, "d": 0, "l": 0.686, "q": 0.122, "h": 222.7}, {"n": 46, "m": 8, "t": "包法利夫人", "a": "[法]福楼拜", "k": "虚构", "s": 4, "w": 0, "i": "covers/46.jpg", "c": "#9d8561", "r": 1.383, "d": 0, "l": 0.63, "q": 0.058, "h": 69.5}, {"n": 47, "m": 8, "t": "再唤一声阿弟仔", "a": "[中]黄伟康", "k": "非虚构", "s": 4, "w": 0, "i": "covers/47.jpg", "c": "#53b98e", "r": 1.448, "d": 0, "l": 0.716, "q": 0.112, "h": 155.4}, {"n": 48, "m": 8, "t": "约翰·克里斯朵夫", "a": "[法]罗曼·罗兰", "k": "虚构", "s": 5, "w": 0, "i": "covers/48.jpg", "c": "#d4482d", "r": 1.44, "d": 0, "l": 0.593, "q": 0.181, "h": 24.9}, {"n": 49, "m": 9, "t": "阴性终止：音乐学的女性主义批评", "a": "[美]苏珊·麦克拉蕊", "k": "非虚构", "s": 4, "w": 0, "i": "covers/49.jpg", "c": "#d3d1c5", "r": 1.4, "d": 0, "l": 0.863, "q": 0.018, "h": 91.7}, {"n": 50, "m": 9, "t": "红玫瑰与白玫瑰", "a": "[美]张爱玲", "k": "虚构", "s": 4, "w": 0, "i": "covers/50.jpg", "c": "#cf909a", "r": 1.44, "d": 0, "l": 0.716, "q": 0.077, "h": 359.6}, {"n": 51, "m": 9, "t": "凯罗斯", "a": "[德]燕妮·埃彭贝克", "k": "虚构", "s": 4, "w": 0, "i": "covers/51.jpg", "c": "#999cbf", "r": 1.54, "d": 0, "l": 0.702, "q": 0.051, "h": 273.1}, {"n": 52, "m": 9, "t": "管弦乐团", "a": "[美]D.科恩·霍乐曼", "k": "非虚构", "s": 4, "w": 0, "i": "covers/52.jpg", "c": "#8b6e3a", "r": 1.427, "d": 1, "l": 0.559, "q": 0.077, "h": 72.6}, {"n": 53, "m": 9, "t": "宛如泰坦尼克", "a": "[美]杰西卡·欣德曼", "k": "虚构", "s": 4, "w": 0, "i": "covers/53.jpg", "c": "#00bc70", "r": 1.683, "d": 0, "l": 0.698, "q": 0.168, "h": 148.3}, {"n": 54, "m": 9, "t": "流言", "a": "[美]张爱玲", "k": "虚构", "s": 4, "w": 0, "i": "covers/54.jpg", "c": "#e2d5cb", "r": 1.442, "d": 0, "l": 0.879, "q": 0.02, "h": 51.4}, {"n": 55, "m": 9, "t": "昨日清晨", "a": "[英]戴安娜·阿西尔", "k": "非虚构", "s": 4, "w": 0, "i": "covers/55.jpg", "c": "#e7dcc9", "r": 1.505, "d": 0, "l": 0.888, "q": 0.028, "h": 71.5}, {"n": 56, "m": 9, "t": "我走不出我的黑夜", "a": "[法]安妮·埃尔诺", "k": "非虚构", "s": 4, "w": 0, "i": "covers/56.jpg", "c": "#ffffff", "r": 1.55, "d": 0, "l": 1.0, "q": 0.0, "h": 81.9}, {"n": 57, "m": 10, "t": "音乐社会学导论", "a": "[德]特奥多尔·W.阿多诺", "k": "非虚构", "s": 4, "w": 0, "i": "covers/57.jpg", "c": "#fafafa", "r": 1.43, "d": 0, "l": 0.985, "q": 0.0, "h": 81.9}, {"n": 58, "m": 10, "t": "再生产", "a": "[法]皮埃尔·布尔迪厄", "k": "非虚构", "s": 5, "w": 0, "i": "covers/58.jpg", "c": "#da4046", "r": 1.43, "d": 0, "l": 0.598, "q": 0.19, "h": 15.1}, {"n": 59, "m": 10, "t": "秧歌", "a": "[美]张爱玲", "k": "虚构", "s": 5, "w": 0, "i": "covers/59.jpg", "c": "#6d3400", "r": 1.417, "d": 1, "l": 0.393, "q": 0.099, "h": 46.0}, {"n": 60, "m": 10, "t": "怨女", "a": "[美]张爱玲", "k": "虚构", "s": 4, "w": 0, "i": "covers/60.jpg", "c": "#f7e3b1", "r": 1.44, "d": 0, "l": 0.915, "q": 0.068, "h": 80.0}, {"n": 61, "m": 10, "t": "欧洲音乐史话", "a": "[中]钱仁康", "k": "非虚构", "s": 3, "w": 0, "i": "covers/61.jpg", "c": "#486994", "r": 1.445, "d": 1, "l": 0.517, "q": 0.075, "h": 247.0}, {"n": 62, "m": 10, "t": "一个规矩女孩的回忆", "a": "[法]西蒙娜·德·波伏瓦", "k": "非虚构", "s": 5, "w": 0, "i": "covers/62.jpg", "c": "#e66f5b", "r": 1.448, "d": 0, "l": 0.676, "q": 0.148, "h": 23.1}, {"n": 63, "m": 10, "t": "忠贞之夜", "a": "[美]露易丝·格丽克", "k": "非虚构", "s": 3, "w": 0, "i": "covers/63.jpg", "c": "#1a2957", "r": 1.57, "d": 1, "l": 0.3, "q": 0.08, "h": 258.5}, {"n": 64, "m": 10, "t": "时世逝", "a": "[德]燕妮·埃彭贝克", "k": "虚构", "s": 4, "w": 0, "i": "covers/64.jpg", "c": "#3a78b2", "r": 1.538, "d": 1, "l": 0.559, "q": 0.111, "h": 241.1}, {"n": 65, "m": 10, "t": "雷峰塔", "a": "[美]张爱玲", "k": "虚构", "s": 5, "w": 0, "i": "covers/65.jpg", "c": "#973b7e", "r": 1.45, "d": 1, "l": 0.495, "q": 0.145, "h": 331.6}, {"n": 66, "m": 11, "t": "跨越边界的社区", "a": "[中]项飙", "k": "非虚构", "s": 4, "w": 0, "i": "covers/66.jpg", "c": "#eae1d8", "r": 1.492, "d": 0, "l": 0.914, "q": 0.015, "h": 61.1}, {"n": 67, "m": 11, "t": "爱的荒漠", "a": "[法]弗朗索瓦·莫里亚克", "k": "虚构", "s": 5, "w": 0, "i": "covers/67.jpg", "c": "#f87499", "r": 1.31, "d": 0, "l": 0.724, "q": 0.165, "h": 356.5}, {"n": 68, "m": 11, "t": "易经", "a": "[美]张爱玲", "k": "虚构", "s": 5, "w": 0, "i": "covers/68.jpg", "c": "#1aa9b9", "r": 1.45, "d": 0, "l": 0.67, "q": 0.11, "h": 198.6}, {"n": 69, "m": 11, "t": "真正的归宿", "a": "[法]安妮·埃尔诺", "k": "非虚构", "s": 5, "w": 0, "i": "covers/69.jpg", "c": "#102f7f", "r": 1.54, "d": 1, "l": 0.342, "q": 0.139, "h": 256.1}, {"n": 70, "m": 11, "t": "论摄影", "a": "[美]苏珊·桑塔格", "k": "非虚构", "s": 4, "w": 0, "i": "covers/70.jpg", "c": "#c1c9c0", "r": 1.555, "d": 0, "l": 0.816, "q": 0.014, "h": 137.3}, {"n": 71, "m": 11, "t": "岁月的力量", "a": "[法]西蒙娜·德·波伏瓦", "k": "非虚构", "s": 5, "w": 0, "i": "covers/71.jpg", "c": "#aa9fbc", "r": 1.448, "d": 0, "l": 0.729, "q": 0.027, "h": 292.5}, {"n": 72, "m": 11, "t": "上帝的手术刀", "a": "[中]王立铭", "k": "非虚构", "s": 3, "w": 0, "i": "covers/72.jpg", "c": "#1261a0", "r": 1.24, "d": 1, "l": 0.482, "q": 0.124, "h": 240.9}, {"n": 73, "m": 11, "t": "失去一切的人", "a": "[美]厄休拉·勒古恩", "k": "虚构", "s": 5, "w": 0, "i": "covers/73.jpg", "c": "#182c59", "r": 1.442, "d": 1, "l": 0.314, "q": 0.089, "h": 259.3}, {"n": 74, "m": 11, "t": "改变遗传", "a": "[加]弗朗索瓦丝·贝利斯", "k": "非虚构", "s": 3, "w": 0, "i": "covers/74.jpg", "c": "#b9c7da", "r": 1.433, "d": 0, "l": 0.828, "q": 0.027, "h": 242.1}, {"n": 75, "m": 12, "t": "一场对谈", "a": "[法]安妮·埃尔诺", "k": "非虚构", "s": 4, "w": 0, "i": "covers/75.jpg", "c": "#e3f1fa", "r": 1.597, "d": 0, "l": 0.95, "q": 0.019, "h": 227.7}, {"n": 76, "m": 12, "t": "另一个女孩", "a": "[法]安妮·埃尔诺", "k": "非虚构", "s": 4, "w": 0, "i": "covers/76.jpg", "c": "#0170ad", "r": 1.465, "d": 1, "l": 0.526, "q": 0.127, "h": 235.5}, {"n": 77, "m": 12, "t": "鹅之书", "a": "[美]李翊云", "k": "虚构", "s": 4, "w": 0, "i": "covers/77.jpg", "c": "#f9eed8", "r": 1.5, "d": 0, "l": 0.948, "q": 0.031, "h": 78.3}, {"n": 78, "m": 12, "t": "写作是一把刀", "a": "[法]安妮·埃尔诺", "k": "非虚构", "s": 4, "w": 0, "i": "covers/78.jpg", "c": "#3e6444", "r": 1.573, "d": 1, "l": 0.465, "q": 0.067, "h": 140.3}, {"n": 79, "m": 12, "t": "相片之用", "a": "[法]安妮·埃尔诺", "k": "非虚构", "s": 5, "w": 0, "i": "covers/79.jpg", "c": "#92bcd4", "r": 1.54, "d": 0, "l": 0.773, "q": 0.056, "h": 225.5}, {"n": 80, "m": 12, "t": "阿涅斯的海滩", "a": "[法]阿涅斯·瓦尔达", "k": "非虚构", "s": 5, "w": 0, "i": "covers/80.jpg", "c": "#fcef07", "r": 1.44, "d": 0, "l": 0.933, "q": 0.198, "h": 97.6}, {"n": 81, "m": 12, "t": "悠悠岁月", "a": "[法]安妮·埃尔诺", "k": "非虚构", "s": 4, "w": 0, "i": "covers/81.jpg", "c": "#eeb65d", "r": 1.528, "d": 0, "l": 0.812, "q": 0.117, "h": 69.6}, {"n": 82, "m": 12, "t": "事物的力量", "a": "[法]西蒙娜·德·波伏瓦", "k": "非虚构", "s": 5, "w": 0, "i": "covers/82.jpg", "c": "#f18626", "r": 1.448, "d": 0, "l": 0.72, "q": 0.162, "h": 48.2}];
+const $=i=>document.getElementById(i),out=$('out'),ctl=$('ctl'),altar=$('altar'),tip=$('tip');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+// 电脑上固定 9 列；窄屏放不下就按每列约 175 像素减少
+const size=()=>{const w=out.clientWidth;return w>=1150?9:Math.max(2,Math.round(w/175))};
+// 看得出颜色的按色相分列；真正的黑白灰没有色相，按深浅插进各列
+const tint=b=>b.q>=.025||b.q>=.012&&b.l>.33&&b.l<.98;
+let cols=0,wide=0;
+// 估算每格高度，只用来分列；真正的高度由浏览器排
+const lines=(t,px,w)=>Math.ceil([...t].reduce((n,c)=>n+(c.charCodeAt(0)>255?1:.56),0)*px/w);
+const high=b=>{const c=out.clientWidth/cols,w=c*.76;return c*.12+w*(b.r||1.45)+50+lines(b.a,13,w)*19.5+(b.c?lines(b.t,14,w)*19.6:19.5)};
+const meta=b=>[b.m&&b.m+' 月',b.s&&b.s+' 星'].filter(Boolean).join('，');
+const tile=(b,i)=>{const m=`<p>${esc(b.a).replace(/[·\]]/g,'$&<wbr>')}</p><p>${meta(b)}</p>`;
+return b.c?`<article id="b${b.n}" class="${b.d?'dark':'lite'}" style="background:${b.c}"><img src="${b.i}" width="400" height="${Math.round(400*b.r)}" alt="《${esc(b.t)}》封面" loading="${i<3?'eager':'lazy'}" decoding="async"><h3>${esc(b.t)}</h3>${m}</article>`
+:`<article id="b${b.n}" class="none"><div class="blank"><h3>${esc(b.t)}</h3></div>${m}<p>封面待补（${b.n} 号）</p></article>`};
+// 瀑布：依次放进最短的一列；g 是已经排好的列，接着往下放
+const pour=(L,g=Array.from({length:cols},()=>[]))=>{const H=g.map(c=>c.reduce((s,b)=>s+high(b),0));for(const b of L){const i=H.indexOf(Math.min(...H));g[i].push(b);H[i]+=high(b)}return g};
+// 分光：保持从左到右的顺序，切成高度最接近的几列
+const split=L=>{const n=L.length;if(n<cols)return pour(L);
+const S=[0];for(const b of L)S.push(S.at(-1)+high(b));
+let F=S.map(x=>x*x);const cut=[];
+for(let k=2;k<=cols;k++){const G=Array(n+1).fill(Infinity),C=[];for(let j=k;j<=n;j++)for(let i=k-1;i<j;i++){const v=F[i]+(S[j]-S[i])**2;if(v<G[j]){G[j]=v;C[j]=i}}F=G;cut.push(C)}
+const g=[];let j=n;for(let k=cols-2;k>=0;k--){const i=cut[k][j];g.unshift(L.slice(i,j));j=i}g.unshift(L.slice(0,j));return g};
+const wall=g=>`<div class="wall">${g.map(c=>`<div>${c.map(tile).join('')}</div>`).join('')}</div>`;
+// 太阳是固定的画；阶梯按色相切成 8 列，每列由浅到深
+const sun=(()=>{
+const X=180,Y=40,at=(r,t)=>`${(X+r*Math.cos(t)).toFixed(1)} ${(Y+r*Math.sin(t)).toFixed(1)}`,spike=(t,w,a,b,c)=>`<path fill="${c}" d="M${at(a,t-w)}L${at(b,t)}L${at(a,t+w)}Z"/>`;
+let q=7,o='';const rnd=()=>(q=q*16807%2147483647)/2147483647,N=44,T=Math.PI*2/N;
+o+=`<circle cx="${X}" cy="${Y}" r="109" fill="#a596d3"/><circle cx="${X}" cy="${Y}" r="94" fill="#2f4539"/>`;
+for(let i=0;i<N;i++)o+=spike((i+.5)*T,T*.3,61,83,'#7f7fc6')+spike((i+.5)*T,T*.12,70,85,'#d38ba3')+spike(i*T,T*.27,61,93,'#efb846');
+o+=`<clipPath id="disc"><circle cx="${X}" cy="${Y}" r="63"/></clipPath><g clip-path="url(#disc)"><rect x="110" y="-30" width="140" height="140" fill="#b9813a"/>`;
+for(let i=0;i<70;i++)o+=`<rect x="${(110+rnd()*130).toFixed(1)}" y="${(-8+rnd()*108).toFixed(1)}" width="${(9+rnd()*17).toFixed(1)}" height="${(8+rnd()*15).toFixed(1)}" fill="${['#d6a24e','#9c6629','#c89243','#e2b566'][i%4]}" fill-opacity="${(.12+rnd()*.24).toFixed(2)}"/>`;
+return o+'</g>'})();
+// 光谱：从塔尖铺到左右两边，9 列；指到哪里，哪里就放大
+const C=9;let P,cells=[],rows=1,sel=null,raf=0,intro=true,by='mouse';
+const now={u:.5,v:.7,s:0},aim={...now},$$=q=>[...altar.querySelectorAll(q)];
+const flare=y=>{const t=(y-P.A)/(P.Z-P.A);return P.k*t+(1-P.k)*t**3},px=(u,y)=>P.X+(u*P.W-P.X)*flare(y);
+// 鱼眼：焦点处放大 1+m 倍，两端不动
+const lens=(x,f,m)=>{const d=x<f?f:1-f,z=d?Math.abs(x-f)/d:0;return z?f+Math.sign(x-f)*d*(1+m)*z/(m*z+1):x};
+const side=(u,a,b,n=4)=>Array.from({length:n+1},(_,i)=>{const y=a+(b-a)*i/n;return px(u,y).toFixed(1)+' '+y.toFixed(1)}).join('L');
+const shape=()=>{
+const U=c=>lens(c/C,now.u,1.3*now.s),V=k=>P.top+(P.Z-P.top)*lens(k/rows,now.v,1.8*now.s);
+const box=k=>`M${side(U(k.c),V(k.a),V(k.b))}L${side(U(k.c+1),V(k.b),V(k.a))}Z`;
+for(const k of cells)k.el.setAttribute('d',box(k));
+P.line.forEach((e,i)=>{const y=V(i+1);e.setAttribute('d',`M${px(0,y)} ${y}H${px(1,y)}`)});
+P.ring.forEach((e,i)=>{const y=V((i>>1)+1);e.setAttribute('cx',px(i%2,y)+(i%2?1:-1));e.setAttribute('cy',y-3.4)});
+P.mark.setAttribute('d',sel?box(sel):'')};
+const step=()=>{raf=0;let far=0;const e=calm.matches?1:.24;
+for(const i of['u','v','s']){now[i]+=(aim[i]-now[i])*e;far=Math.max(far,Math.abs(aim[i]-now[i]))}
+if(far<.002)Object.assign(now,aim);shape();if(far>=.002)raf=requestAnimationFrame(step)};
+const run=()=>{raf||=requestAnimationFrame(step)};
+const build=G=>{
+const W=wide;P={W,...(W<600?{X:W-92,z:.5,sy:18,A:42,cap:14,Z:212}:W<1000?{X:W*.79,z:.9,sy:34,A:74,cap:22,Z:262}:{X:W/2,z:1,sy:40,A:84,cap:25,Z:284})};
+P.top=P.A+P.cap;P.k=Math.min(.9,.88*(P.Z-P.A)/Math.max(P.X,W-P.X));
+rows=Math.max(1,...G.map(g=>g.length));sel=null;tip.hidden=true;now.s=aim.s=0;
+cells=G.flatMap((g,c)=>g.map((b,i)=>({c,a:i?rows-g.length+i:0,book:b,b:rows-g.length+i+1})));
+altar.setAttribute('viewBox',`0 0 ${W} ${P.Z+8}`);altar.setAttribute('height',P.Z+8);altar.setAttribute('aria-valuemax',Math.max(1,cells.length));
+const edge=u=>`M${side(u,P.A,P.Z,40)}`;
+altar.innerHTML=`<g transform="translate(${P.X-180*P.z} ${P.sy-40*P.z}) scale(${P.z})">${sun}</g><path fill="#0a0607" d="${edge(0)}L${side(1,P.Z,P.A,40)}Z"/>`
++cells.map(k=>`<path class="cell" fill="${k.book.c}" stroke="#0a0607" stroke-width=".5"/>`).join('')
++`<g fill="none" stroke="#f5efe0" stroke-width=".9">${'<path class="line"/>'.repeat(rows-1)}${'<circle class="ring" r="2.4"/>'.repeat(2*(rows-1))}</g>`
++`<path fill="none" stroke="#cdb060" stroke-width="1.6" d="${edge(0)}"/><path fill="none" stroke="#5963bd" stroke-width="1.6" d="${edge(1)}"/>`
++`<path fill="#0a0607" stroke="#f5efe0" stroke-width="1.4" d="M${P.X} ${P.A}L${px(1,P.top)} ${P.top}H${px(0,P.top)}Z"/><ellipse cx="${P.X}" cy="${P.A+P.cap*.64}" rx="${P.cap*.08}" ry="${P.cap*.13}" fill="#c98a3f"/>`
++`<rect y="${P.Z}" width="${W}" height="8" fill="#2e120d"/><path class="mark" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>`;
+$$('.cell').forEach((e,i)=>{cells[i].el=e});P.line=$$('.line');P.ring=$$('.ring');P.mark=altar.querySelector('.mark');shape()};
+// 指针落在哪一格：放大后焦点本身不动，所以按没放大时的格子算就行
+const at=(e,keep)=>{const r=altar.getBoundingClientRect(),x=e.clientX-r.left,y=Math.max(P.top+.1,Math.min(P.Z-.1,e.clientY-r.top));
+if(!keep&&(e.clientY-r.top<P.top||e.clientY-r.top>P.Z+8))return null;
+const u=((x-P.X)/flare(y)+P.X)/P.W;if(!keep&&(u<0||u>1))return null;
+return{u:Math.max(0,Math.min(.9999,u)),v:(y-P.top)/(P.Z-P.top)}};
+const rest=()=>{aim.s=0;sel=null;tip.hidden=true;altar.style.cursor='';run()};
+const look=(q,kind)=>{intro=false;by=kind;const c=Math.floor(q.u*C),k=Math.min(rows-1,Math.floor(q.v*rows)),hit=cells.find(o=>o.c===c&&k>=o.a&&k<o.b);
+if(!hit)return rest();
+if(now.s<.02){now.u=q.u;now.v=q.v}Object.assign(aim,q,{s:1});altar.style.cursor='pointer';
+if(hit!==sel){sel=hit;const b=hit.book;tip.className=(b.d?'dark':'lite')+(kind==='touch'?' touch':'');tip.style.background=b.c;tip.href='#b'+b.n;
+tip.innerHTML=`<img src="${b.i}" width="400" height="${Math.round(400*b.r)}" alt=""><div><h3>${esc(b.t)}</h3><p>${esc(b.a).replace(/[·\]]/g,'$&<wbr>')}</p><p>${meta(b)}</p><p class="go">跳到这本</p></div>`;
+altar.setAttribute('aria-valuenow',cells.indexOf(hit)+1);altar.setAttribute('aria-valuetext',`《${b.t}》${b.a}`)}
+tip.style.pointerEvents=kind==='touch'?'auto':'none';tip.hidden=false;
+const x=px(q.u,P.top+(P.Z-P.top)*q.v),h=tip.offsetWidth/2+8;tip.style.left=Math.max(h,Math.min(P.W-h,x))+'px';tip.style.top=P.Z+8+'px';run()};
+const go=b=>{const t=$('b'+b.n);rest();document.querySelector('.hit')?.classList.remove('hit');t.classList.add('hit');t.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'center'})};
+// 打开时让光从左扫到右，提示这里可以滑
+const sweep=()=>{let t0;const f=t=>{if(!intro)return;t0??=t;const p=Math.min(1,(t-t0)/1800);Object.assign(now,{u:p,v:.8,s:Math.sin(Math.PI*p)});Object.assign(aim,now);if(p<1){shape();requestAnimationFrame(f)}else{intro=false;now.s=aim.s=0;shape()}};requestAnimationFrame(f)};
+const deep=(a,b)=>b.l-a.l;
+const draw=()=>{
+cols=size();wide=out.clientWidth;
+const f=new FormData(ctl),k=f.get('kind'),sort=f.get('sort')||'color',L=B.filter(b=>!k||b.k===k);
+const lit=L.filter(b=>b.c&&tint(b)).sort((a,b)=>a.h-b.h),grey=L.filter(b=>b.c&&!tint(b)).sort((a,b)=>a.l-b.l),none=L.filter(b=>!b.c);
+const g=pour(grey,split(lit));
+// 9 列时上下一一对应：光谱的每一列就是书墙的那一列
+const nine=cols===C?g:Array.from({length:C},(_,c)=>lit.slice(Math.round(c*lit.length/C),Math.round((c+1)*lit.length/C)));
+if(cols!==C)for(const b of grey)nine.reduce((m,c)=>c.length<m.length?c:m).push(b);
+build(nine.map(c=>[...c].sort(deep)));
+if(sort==='color'){
+// 宽屏：左红右紫，每列由浅到深。窄屏列太少，改为从上到下走完光谱
+out.innerHTML=wall(pour(none,cols>3?g.map(c=>[...c].sort(deep)):pour([...lit,...grey])));
+}else{
+const o=new Map([...lit,...grey,...none].map((b,i)=>[b,i]));
+out.innerHTML=wall(pour([...L].sort((a,b)=>(sort==='month'?(a.m||13)-(b.m||13):b.s-a.s)||o.get(a)-o.get(b))));
+}};
+ctl.addEventListener('change',draw);
+ctl.addEventListener('submit',e=>e.preventDefault());
+let last=null;
+altar.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){by='mouse';return}last=sel;const q=at(e);q?look(q,'touch'):rest()});
+altar.addEventListener('pointermove',e=>{const m=e.pointerType==='mouse',q=at(e,!m&&sel);q?look(q,m?'mouse':'touch'):m&&sel&&rest()});
+altar.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')rest()});
+altar.addEventListener('pointercancel',rest);
+altar.addEventListener('click',e=>{if(by==='touch'){if(sel&&last===sel)go(sel.book);return}const q=at(e);if(q)look(q,'mouse');if(q&&sel)go(sel.book)});
+tip.addEventListener('click',e=>{e.preventDefault();if(sel)go(sel.book)});
+document.addEventListener('pointerdown',e=>{if(sel&&!altar.contains(e.target)&&!tip.contains(e.target))rest()});
+altar.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+if(e.key==='Escape')return rest();
+if(sel&&(e.key==='Enter'||e.key===' ')){e.preventDefault();return go(sel.book)}
+if(!d||!cells.length)return;e.preventDefault();
+let k=sel;if(!k)k=cells[0];else if(d[1])k=cells.find(o=>o.c===k.c&&(d[1]>0?o.a===k.b:o.b===k.a))||k;
+else for(let c=k.c+d[0];c>=0&&c<C;c+=d[0]){const o=cells.find(o=>o.c===c&&o.a<k.b&&o.b>=k.b);if(o){k=o;break}}
+look({u:(k.c+.5)/C,v:(k.a+k.b)/2/rows},'key')});
+altar.addEventListener('blur',()=>{if(by==='key')rest()});
+const ro=new ResizeObserver(()=>{if(out.clientWidth!==wide)draw()});
+const start=()=>{draw();ro.observe(out);if(!calm.matches)sweep()};
+// 线上换过的封面：最多等半秒再开始画；来晚了就先画原来的，到了再换上
+const api='/api/covers/yiyi',LOOK=['i','c','d','r','l','q','h'],over={},orig=new Map(B.map(b=>[b.n,{...b}]));
+const wear=(n,o)=>{const b=B.find(b=>b.n===+n);if(!b)return;const a=o?{...o,i:`${api}/${n}-${o.v}.jpg`}:orig.get(b.n);if(o)over[n]=o;else delete over[n];for(const k of LOOK)if(a[k]===undefined)delete b[k];else b[k]=a[k]};
+const button=(id,file)=>$(id).addEventListener('click',async e=>{const t=e.currentTarget;t.disabled=true;try{(await file()).default({api,name:'壹壹',books:B,over,wear,draw,out,go,meta,esc})}catch{t.textContent='没打开，请刷新再试'}t.disabled=false});
+// 存长图时，这一页会在看不见的小窗里再排一次，由 save.js 指挥
+if(window.name==='pic')window.pic={wear,draw};else{
+let shown=false;const late=setTimeout(()=>{shown=true;start()},500);
+fetch(api).then(r=>r.ok?r.json():{}).catch(()=>({})).then(o=>{clearTimeout(late);const L=Object.entries(o);for(const[n,x]of L)wear(n,x);if(!shown)start();else if(L.length)draw()});
+button('swap',()=>import('../edit.js'));button('save',()=>import('../save.js'))}
+}</script>
+</body></html>

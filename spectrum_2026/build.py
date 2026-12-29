@@ -80,13 +80,14 @@ def read(path):
         for k,vs in ALSO.items():
             for v in vs:
                 if v in col: col.setdefault(k,col[v])
+        if "虚构/非" in col: col["分类"]=col["虚构/非"]   # 另有一列写虚构和非虚构的，用那一列
         get=lambda r,k:r[col[k]] if k in col and col[k]<len(r) else None
         txt=lambda v:unicodedata.normalize("NFC",re.sub(r"\s+"," ",str(v or "")).strip())   # ş 之类拆开写的字母合回一个
         L=[]
         for r in rows[h+1:]:
             if not txt(get(r,"书名")) or ("计数" in col and not isinstance(get(r,"计数"),(int,float))): continue
             if "作者" in col and not any(txt(get(r,k)) for k in("作者","月份","评分")): continue  # 只有书名的是待读
-            t=re.sub(r"^《([^《》]*)》$|^<([^<>]*)>$",lambda m:(m[1] or m[2]).strip(),txt(get(r,"书名")));a=txt(get(r,"作者"))
+            t=re.sub(r"^《([^《》]*)》$|^<([^<>]*)>$",lambda m:(m[1] or m[2]).strip(),re.sub(r"^[\U0001f300-\U0001faff\u2600-\u27bf\ufe0f\s]+","",txt(get(r,"书名"))));a=txt(get(r,"作者"))
             if c:=txt(get(r,"国家")):
                 if c not in("中国","中国台湾"): a=re.sub(r"(?<=[\u4e00-\u9fff]) (?=[\u4e00-\u9fff])","·",a)   # 译名里的空格是间隔号
                 a=f"[{SHORT.get(c,c)}]{a}"
