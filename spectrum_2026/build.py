@@ -169,4 +169,11 @@ def row(p):
     n=len(k["strip"]);bars="".join(f'<path fill="{c}" d="M{i} 0h1.05v1h-1.05z"/>' for i,c in enumerate(k["strip"]))
     return f'<li><a href="{p["slug"]}/"><div class="who"><h2>{name}</h2></div><svg viewBox="0 0 {n} 1" preserveAspectRatio="none" aria-hidden="true">{bars}</svg></a></li>'
 for f in("edit.js","save.js"): shutil.copy(D/f,OUT/f)
-(OUT/"index.html").write_text(fill("hub.html",ROWS="\n".join(map(row,people))))
+# 入口页“今年我们都读了…”：六份书单里都有的书，用哪一页的几号封面（挑最清楚的）
+SHARED=[("yiyi",15,"进烤箱的好日子"),("yiyi",35,"每一句话语都坐着别的眼睛"),("yiyi",64,"时世逝")]
+shutil.rmtree(OUT/"shared",ignore_errors=True);(OUT/"shared").mkdir()
+pics=[];wide=0
+for i,(who,n,t) in enumerate(SHARED,1):
+    im=Image.open(next((D/"people"/who/"covers").glob(f"{n}.*"))).convert("RGB");im.thumbnail((408,408));im.save(OUT/"shared"/f"{i}.jpg",quality=86)
+    pics.append(f'<img src="shared/{i}.jpg" width="{im.width}" height="{im.height}" alt="《{t}》封面" fetchpriority="low">');wide+=im.width/im.height
+(OUT/"index.html").write_text(fill("hub.html",ROWS="\n".join(map(row,people)),SHARED="".join(pics),WIDE=round(wide,4)))

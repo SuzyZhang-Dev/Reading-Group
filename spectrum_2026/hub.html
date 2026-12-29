@@ -6,11 +6,18 @@
 <style>
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color-scheme:dark;background:#0a0607;color:#f5efe0;font:16px/1.55 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip;--x:max(16px,2.5vw)}
-header{position:relative;height:175px;overflow:hidden}
+header{position:relative;height:175px;overflow-x:clip}
 #sun{position:absolute;top:0;left:max(50%,calc(var(--x) + 630px));width:360px;height:200px;transform:translateX(-50%)}
 .back{position:absolute;left:calc(var(--x) - 10px);top:4px;padding:12px 10px;color:#cbc2b6}.back svg{display:block}
 .back:hover{color:#f5efe0}
 h1{position:absolute;left:var(--x);top:60px;white-space:nowrap;margin:0;font-size:52px;font-weight:800;line-height:1.05}
+#ours{position:absolute;right:var(--x);top:70px;z-index:2}
+#ours button{display:block;min-height:44px;padding:0;border:0;background:none;color:#f5efe0;font:inherit;font-size:18px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;cursor:pointer}
+#ours button:focus-visible{outline:3px solid #a99bd6;outline-offset:2px}
+/* 悬浮的三张小封面，一样高；--w 是高为 1 时三张加起来的宽 */
+#ours div{position:absolute;right:0;top:100%;display:flex;gap:10px;padding:12px;background:#1b1512;box-shadow:0 6px 24px #000c;--h:min(136px,calc((100vw - 2*var(--x) - 44px)/var(--w)));visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}
+#ours.open div{visibility:visible;opacity:1;transform:none}
+#ours img{display:block;height:var(--h);width:auto}
 ul{list-style:none;margin:0;padding:0;border-top:1px solid #f5efe0}
 li{border-bottom:1px solid #f5efe0}
 li>*{display:grid;grid-template-columns:260px 1fr;height:112px}
@@ -23,14 +30,19 @@ li svg{display:block;width:100%;height:100%;transform-origin:right;transition:tr
 li a:hover svg{transform:scaleY(1.12)}
 a:focus-visible{outline:3px solid #a99bd6;outline-offset:-3px}
 .wait h2,.wait p{color:#8d857c}.wait>div{height:88px}
-@media(max-width:819px){header{height:190px}#sun{left:auto;right:-86px;transform:scale(.6);transform-origin:top center}h1{font-size:min(52px,calc((100vw - 32px)/9.5));top:106px}}
-@media(max-width:599px){header{height:175px}li>*{grid-template-columns:1fr;grid-template-rows:auto 56px;height:auto}.who{padding:14px var(--x) 12px}.wait>div{display:block;height:auto}}
-@media(prefers-reduced-motion:reduce){li svg{transition:none}}
+@media(max-width:949px){header{--t:min(52px,calc((100vw - 32px)/9.5));height:calc(160px + 1.05*var(--t))}#ours{top:calc(108px + 1.05*var(--t))}#ours button{font-size:16px}#sun{left:auto;right:-86px;transform:scale(.6);transform-origin:top center}h1{font-size:var(--t);top:106px}}
+@media(max-width:599px){li>*{grid-template-columns:1fr;grid-template-rows:auto 56px;height:auto}.who{padding:14px var(--x) 12px}.wait>div{display:block;height:auto}}
+@media(prefers-reduced-motion:reduce){li svg{transition:none}#ours div{transition:none}}
 </style></head><body>
-<header><svg id="sun" viewBox="0 0 360 200" aria-hidden="true"></svg><a class="back" href="../" aria-label="返回 Moon Night"><svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 2 3 10l8 8M3 10h24"/></svg></a><h1>垃圾站2026阅读光谱</h1></header>
+<header><svg id="sun" viewBox="0 0 360 200" aria-hidden="true"></svg><a class="back" href="../" aria-label="返回 Moon Night"><svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 2 3 10l8 8M3 10h24"/></svg></a><h1>垃圾站2026阅读光谱</h1><div id="ours"><button type="button" aria-expanded="false">今年我们都读了…</button><div style="--w:__WIDE__">__SHARED__</div></div></header>
 <main><ul>
 __ROWS__
 </ul></main>
 <script>{__SUN__
-document.getElementById('sun').innerHTML=sun}</script>
+document.getElementById('sun').innerHTML=sun}
+{const o=document.getElementById('ours'),b=o.firstChild,show=v=>{o.classList.toggle('open',v);b.setAttribute('aria-expanded',v)};let by='';
+o.onpointerenter=e=>{if(e.pointerType==='mouse')show(true)};o.onpointerleave=e=>{if(e.pointerType==='mouse')show(false)};
+// 手机和键盘没有悬浮，点一下打开，再点一下收起
+b.onpointerdown=e=>{by=e.pointerType};b.onclick=()=>{if(by!=='mouse')show(!o.classList.contains('open'));by=''};
+document.addEventListener('pointerdown',e=>{if(!o.contains(e.target))show(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)})}</script>
 </body></html>
