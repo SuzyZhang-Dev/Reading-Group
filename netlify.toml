@@ -2,3 +2,7 @@
 [build]
   publish = "docs"
   command = ""
+
+# 换封面用的两个函数在 netlify/functions/，密码在 Netlify 后台的环境变量里
+[build.environment]
+  NODE_VERSION = "22"

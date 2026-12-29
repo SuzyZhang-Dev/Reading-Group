@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__NAME__ · 2026阅读光谱</title>
+<meta name="claude:search" content="A 2026 reading list as a colour spectrum on black. Under a gold sun, after Hilma af Klint's Altarpiece No. 1, a spectrum of cells flares across the full page width, one cell per coloured cover; sliding over it magnifies cells and shows the book, clicking jumps to it. Below, a gapless masonry wall of covers, nine columns on desktop, runs red to violet and then black to white. Sort by spectrum, month or rating, filter fiction or non-fiction. 年度书单，光谱，书封瀑布流，色彩书墙。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;800&display=swap" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:#0a0607;color:#f5efe0;font:16px/1.55 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+.top{--x:max(16px,2.5vw);position:relative;display:grid;grid-template-columns:100%}
+#altar{grid-area:1/1;display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#altar:focus{outline:0}#altar:focus-visible{outline:3px solid #a99bd6;outline-offset:-3px}
+h1,.say,form{position:relative;justify-self:start;align-self:start}
+h1{grid-area:1/1;font-size:44px;font-weight:800;line-height:1.05;margin:28px 0 0 var(--x)}
+.back{grid-area:1/1;position:relative;z-index:1;justify-self:start;align-self:start;margin-left:var(--x);padding:6px 14px 4px 0;font-size:14px;line-height:20px;color:#cbc2b6;text-underline-offset:4px}
+.back:hover{color:#f5efe0}.back:focus-visible{outline:3px solid #a99bd6}
+h1 span{display:block}.say span{display:inline-block}
+.say{grid-area:2/1;margin:14px var(--x) 0;color:#cbc2b6}
+.say p{margin:0;word-break:keep-all;text-wrap:balance}
+.say p+p{margin-top:10px;font-size:14px}
+form{grid-area:3/1;display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px var(--x) 14px}
+label span{padding:0 9px}
+@media(min-width:600px){h1{font-size:52px}h1 span{display:inline-block}.say{grid-area:1/1;margin-top:95px}form{grid-area:2/1;gap:8px 20px}label span{padding:0 14px}}
+@media(min-width:1000px){h1{margin-top:36px}.say{margin-top:103px}form{grid-area:1/1;justify-self:end;justify-content:end;margin-top:36px;max-width:calc(50% - 130px)}}
+fieldset{border:0;margin:0;padding:0;display:flex}
+legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+label{position:relative;cursor:pointer}
+input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+label span{display:flex;align-items:center;min-height:44px;color:#cbc2b6}
+input:checked+span{background:#f5efe0;color:#0a0607;font-weight:500}
+input:focus-visible+span{outline:3px solid #a99bd6;outline-offset:2px}
+#tip{position:absolute;z-index:5;gap:12px;width:264px;padding:12px;transform:translateX(-50%);text-decoration:none;box-shadow:0 6px 24px #0009}
+#tip:not([hidden]){display:flex}
+#tip img{width:76px;height:auto;align-self:start;box-shadow:0 1px 8px #0004}
+#tip h3{margin-top:0}#tip p{font-size:13px;line-height:1.5;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+#tip .go{display:none;margin-top:6px;font-weight:500;text-decoration:underline}#tip.touch .go{display:block}
+.wall{display:flex;align-items:stretch}
+.wall>div{flex:1 1 0;display:flex;flex-direction:column}
+article{flex:1 0 auto;padding:12% 12% 18px;scroll-margin-top:12vh}
+article img,.blank{display:block;width:100%;height:auto;box-shadow:0 1px 8px #0004}
+h3{font-size:14px;font-weight:500;line-height:1.4;margin:12px 0 2px;overflow-wrap:anywhere;text-wrap:balance}
+article p{font-size:13px;line-height:1.5;margin:0;overflow-wrap:anywhere;word-break:keep-all}
+.dark{color:#fff}.lite{color:#000}
+.hit img{outline:4px solid currentColor;outline-offset:4px}
+.none{color:#cbc2b6;flex-grow:0}
+.blank{aspect-ratio:1/1.45;border:1px solid #4a4a4a;padding:12px;box-shadow:none;overflow:hidden}
+.blank h3{font-size:17px;font-weight:800;line-height:1.35;margin:0;color:#f5efe0}
+.none p:first-of-type{margin-top:12px}
+footer{padding:22px max(16px,2.5vw) 30px}
+#swap{min-height:44px;padding:0;border:0;background:none;color:#cbc2b6;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}#swap:hover{color:#f5efe0}#swap:focus-visible{outline:3px solid #a99bd6;outline-offset:3px}
+</style></head><body>
+<div class="top">
+__BACK__<h1><span>2026</span><span>阅读光谱</span></h1>
+<div class="say"><p>__SAY__</p><p>灵感取自 Hilma af Klint 的画《祭坛画 1 号》（1915）</p></div>
+<form id="ctl">
+<fieldset><legend>排列方式</legend>
+<label><input type="radio" name="sort" id="s-color" value="color" checked><span>光谱</span></label>
+<label><input type="radio" name="sort" id="s-month" value="month"><span>月份</span></label>
+<label><input type="radio" name="sort" id="s-star" value="star"><span>评分</span></label></fieldset>
+<fieldset><legend>类别</legend>
+<label><input type="radio" name="kind" id="k-all" value="" checked><span>全部</span></label>
+<label><input type="radio" name="kind" id="k-fic" value="虚构"><span>虚构</span></label>
+<label><input type="radio" name="kind" id="k-non" value="非虚构"><span>非虚构</span></label></fieldset>
+</form>
+<svg id="altar" tabindex="0" role="slider" aria-valuemin="1" aria-label="光谱，每一格是一本书。左右键换颜色，上下键换深浅，回车跳到这本书"></svg>
+<a id="tip" href="#out" tabindex="-1" hidden></a>
+</div>
+<main id="out"></main>
+__FOOT__<script>{
+const B=__DATA__;
+const $=i=>document.getElementById(i),out=$('out'),ctl=$('ctl'),altar=$('altar'),tip=$('tip');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+// 电脑上固定 9 列；窄屏放不下就按每列约 175 像素减少
+const size=()=>{const w=out.clientWidth;return w>=1150?9:Math.max(2,Math.round(w/175))};
+// 看得出颜色的按色相分列；近黑、纯灰和近白的接在它们下面
+const tint=b=>b.q>=.025||b.q>=.012&&b.l>.33&&b.l<.98;
+let cols=0,wide=0;
+// 估算每格高度，只用来分列；真正的高度由浏览器排
+const lines=(t,px,w)=>Math.ceil([...t].reduce((n,c)=>n+(c.charCodeAt(0)>255?1:.56),0)*px/w);
+const high=b=>{const c=out.clientWidth/cols,w=c*.76;return c*.12+w*(b.r||1.45)+50+lines(b.a,13,w)*19.5+(b.c?lines(b.t,14,w)*19.6:19.5)};
+const meta=b=>[b.m&&b.m+' 月',b.s&&b.s+' 星'].filter(Boolean).join('，');
+const tile=(b,i)=>{const m=`<p>${esc(b.a).replace(/[·\]]/g,'$&<wbr>')}</p><p>${meta(b)}</p>`;
+return b.c?`<article id="b${b.n}" class="${b.d?'dark':'lite'}" style="background:${b.c}"><img src="${b.i}" width="400" height="${Math.round(400*b.r)}" alt="《${esc(b.t)}》封面" loading="${i<3?'eager':'lazy'}" decoding="async"><h3>${esc(b.t)}</h3>${m}</article>`
+:`<article id="b${b.n}" class="none"><div class="blank"><h3>${esc(b.t)}</h3></div>${m}<p>封面待补（${b.n} 号）</p></article>`};
+// 瀑布：依次放进最短的一列；g 是已经排好的列，接着往下放
+const pour=(L,g=Array.from({length:cols},()=>[]))=>{const H=g.map(c=>c.reduce((s,b)=>s+high(b),0));for(const b of L){const i=H.indexOf(Math.min(...H));g[i].push(b);H[i]+=high(b)}return g};
+// 分光：保持从左到右的顺序，切成高度最接近的几列
+const split=L=>{const n=L.length;if(n<cols)return pour(L);
+const S=[0];for(const b of L)S.push(S.at(-1)+high(b));
+let F=S.map(x=>x*x);const cut=[];
+for(let k=2;k<=cols;k++){const G=Array(n+1).fill(Infinity),C=[];for(let j=k;j<=n;j++)for(let i=k-1;i<j;i++){const v=F[i]+(S[j]-S[i])**2;if(v<G[j]){G[j]=v;C[j]=i}}F=G;cut.push(C)}
+const g=[];let j=n;for(let k=cols-2;k>=0;k--){const i=cut[k][j];g.unshift(L.slice(i,j));j=i}g.unshift(L.slice(0,j));return g};
+const wall=g=>`<div class="wall">${g.map(c=>`<div>${c.map(tile).join('')}</div>`).join('')}</div>`;
+// 太阳是固定的画；阶梯按色相切成 8 列，每列由浅到深
+__SUN__
+// 光谱：从塔尖铺到左右两边，9 列；指到哪里，哪里就放大
+const C=9;let P,cells=[],rows=1,sel=null,raf=0,intro=true,by='mouse';
+const now={u:.5,v:.7,s:0},aim={...now},$$=q=>[...altar.querySelectorAll(q)];
+const flare=y=>{const t=(y-P.A)/(P.Z-P.A);return P.k*t+(1-P.k)*t**3},px=(u,y)=>P.X+(u*P.W-P.X)*flare(y);
+// 鱼眼：焦点处放大 1+m 倍，两端不动
+const lens=(x,f,m)=>{const d=x<f?f:1-f,z=d?Math.abs(x-f)/d:0;return z?f+Math.sign(x-f)*d*(1+m)*z/(m*z+1):x};
+const side=(u,a,b,n=4)=>Array.from({length:n+1},(_,i)=>{const y=a+(b-a)*i/n;return px(u,y).toFixed(1)+' '+y.toFixed(1)}).join('L');
+const shape=()=>{
+const U=c=>lens(c/C,now.u,1.3*now.s),V=k=>P.top+(P.Z-P.top)*lens(k/rows,now.v,1.8*now.s);
+const box=k=>`M${side(U(k.c),V(k.a),V(k.b))}L${side(U(k.c+1),V(k.b),V(k.a))}Z`;
+for(const k of cells)k.el.setAttribute('d',box(k));
+P.line.forEach((e,i)=>{const y=V(i+1);e.setAttribute('d',`M${px(0,y)} ${y}H${px(1,y)}`)});
+P.ring.forEach((e,i)=>{const y=V((i>>1)+1);e.setAttribute('cx',px(i%2,y)+(i%2?1:-1));e.setAttribute('cy',y-3.4)});
+P.mark.setAttribute('d',sel?box(sel):'')};
+const step=()=>{raf=0;let far=0;const e=calm.matches?1:.24;
+for(const i of['u','v','s']){now[i]+=(aim[i]-now[i])*e;far=Math.max(far,Math.abs(aim[i]-now[i]))}
+if(far<.002)Object.assign(now,aim);shape();if(far>=.002)raf=requestAnimationFrame(step)};
+const run=()=>{raf||=requestAnimationFrame(step)};
+const build=G=>{
+const W=wide;P={W,...(W<600?{X:W-92,z:.5,sy:18,A:42,cap:14,Z:212}:W<1000?{X:W*.79,z:.9,sy:34,A:74,cap:22,Z:262}:{X:W/2,z:1,sy:40,A:84,cap:25,Z:284})};
+P.top=P.A+P.cap;P.k=Math.min(.9,.88*(P.Z-P.A)/Math.max(P.X,W-P.X));
+rows=Math.max(1,...G.map(g=>g.length));sel=null;tip.hidden=true;now.s=aim.s=0;
+cells=G.flatMap((g,c)=>g.map((b,i)=>({c,a:i?rows-g.length+i:0,book:b,b:rows-g.length+i+1})));
+altar.setAttribute('viewBox',`0 0 ${W} ${P.Z+8}`);altar.setAttribute('height',P.Z+8);altar.setAttribute('aria-valuemax',Math.max(1,cells.length));
+const edge=u=>`M${side(u,P.A,P.Z,40)}`;
+altar.innerHTML=`<g transform="translate(${P.X-180*P.z} ${P.sy-40*P.z}) scale(${P.z})">${sun}</g><path fill="#0a0607" d="${edge(0)}L${side(1,P.Z,P.A,40)}Z"/>`
++cells.map(k=>`<path class="cell" fill="${k.book.c}" stroke="#0a0607" stroke-width=".5"/>`).join('')
++`<g fill="none" stroke="#f5efe0" stroke-width=".9">${'<path class="line"/>'.repeat(rows-1)}${'<circle class="ring" r="2.4"/>'.repeat(2*(rows-1))}</g>`
++`<path fill="none" stroke="#cdb060" stroke-width="1.6" d="${edge(0)}"/><path fill="none" stroke="#5963bd" stroke-width="1.6" d="${edge(1)}"/>`
++`<path fill="#0a0607" stroke="#f5efe0" stroke-width="1.4" d="M${P.X} ${P.A}L${px(1,P.top)} ${P.top}H${px(0,P.top)}Z"/><ellipse cx="${P.X}" cy="${P.A+P.cap*.64}" rx="${P.cap*.08}" ry="${P.cap*.13}" fill="#c98a3f"/>`
++`<rect y="${P.Z}" width="${W}" height="8" fill="#2e120d"/><path class="mark" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>`;
+$$('.cell').forEach((e,i)=>{cells[i].el=e});P.line=$$('.line');P.ring=$$('.ring');P.mark=altar.querySelector('.mark');shape()};
+// 指针落在哪一格：放大后焦点本身不动，所以按没放大时的格子算就行
+const at=(e,keep)=>{const r=altar.getBoundingClientRect(),x=e.clientX-r.left,y=Math.max(P.top+.1,Math.min(P.Z-.1,e.clientY-r.top));
+if(!keep&&(e.clientY-r.top<P.top||e.clientY-r.top>P.Z+8))return null;
+const u=((x-P.X)/flare(y)+P.X)/P.W;if(!keep&&(u<0||u>1))return null;
+return{u:Math.max(0,Math.min(.9999,u)),v:(y-P.top)/(P.Z-P.top)}};
+const rest=()=>{aim.s=0;sel=null;tip.hidden=true;altar.style.cursor='';run()};
+const look=(q,kind)=>{intro=false;by=kind;const c=Math.floor(q.u*C),k=Math.min(rows-1,Math.floor(q.v*rows)),hit=cells.find(o=>o.c===c&&k>=o.a&&k<o.b);
+if(!hit)return rest();
+if(now.s<.02){now.u=q.u;now.v=q.v}Object.assign(aim,q,{s:1});altar.style.cursor='pointer';
+if(hit!==sel){sel=hit;const b=hit.book;tip.className=(b.d?'dark':'lite')+(kind==='touch'?' touch':'');tip.style.background=b.c;tip.href='#b'+b.n;
+tip.innerHTML=`<img src="${b.i}" width="400" height="${Math.round(400*b.r)}" alt=""><div><h3>${esc(b.t)}</h3><p>${esc(b.a).replace(/[·\]]/g,'$&<wbr>')}</p><p>${meta(b)}</p><p class="go">跳到这本</p></div>`;
+altar.setAttribute('aria-valuenow',cells.indexOf(hit)+1);altar.setAttribute('aria-valuetext',`《${b.t}》${b.a}`)}
+tip.style.pointerEvents=kind==='touch'?'auto':'none';tip.hidden=false;
+const x=px(q.u,P.top+(P.Z-P.top)*q.v),h=tip.offsetWidth/2+8;tip.style.left=Math.max(h,Math.min(P.W-h,x))+'px';tip.style.top=P.Z+8+'px';run()};
+const go=b=>{const t=$('b'+b.n);rest();document.querySelector('.hit')?.classList.remove('hit');t.classList.add('hit');t.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'center'})};
+// 打开时让光从左扫到右，提示这里可以滑
+const sweep=()=>{let t0;const f=t=>{if(!intro)return;t0??=t;const p=Math.min(1,(t-t0)/1800);Object.assign(now,{u:p,v:.8,s:Math.sin(Math.PI*p)});Object.assign(aim,now);if(p<1){shape();requestAnimationFrame(f)}else{intro=false;now.s=aim.s=0;shape()}};requestAnimationFrame(f)};
+const deep=(a,b)=>b.l-a.l;
+const draw=()=>{
+cols=size();wide=out.clientWidth;
+const f=new FormData(ctl),k=f.get('kind'),sort=f.get('sort'),L=B.filter(b=>!k||b.k===k);
+const lit=L.filter(b=>b.c&&tint(b)).sort((a,b)=>a.h-b.h),grey=L.filter(b=>b.c&&!tint(b)).sort((a,b)=>a.l-b.l),none=L.filter(b=>!b.c);
+const g=split(lit);
+// 9 列时上下一一对应：光谱的每一列就是书墙的那一列
+build((cols===C?g:Array.from({length:C},(_,c)=>lit.slice(Math.round(c*lit.length/C),Math.round((c+1)*lit.length/C)))).map(c=>[...c].sort(deep)));
+if(sort==='color'){
+// 宽屏：左红右紫，每列由浅到深。窄屏列太少，改为从上到下走完光谱
+const flow=cols>3?g.map(c=>[...c].sort(deep)):pour(lit);
+// 彩色由浅入深，接到黑，再经过灰亮回白
+out.innerHTML=wall(pour([...none,...grey],flow));
+}else{
+const o=new Map([...lit,...grey,...none].map((b,i)=>[b,i]));
+out.innerHTML=wall(pour([...L].sort((a,b)=>(sort==='month'?(a.m||13)-(b.m||13):b.s-a.s)||o.get(a)-o.get(b))));
+}};
+ctl.addEventListener('change',draw);
+ctl.addEventListener('submit',e=>e.preventDefault());
+let last=null;
+altar.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){by='mouse';return}last=sel;const q=at(e);q?look(q,'touch'):rest()});
+altar.addEventListener('pointermove',e=>{const m=e.pointerType==='mouse',q=at(e,!m&&sel);q?look(q,m?'mouse':'touch'):m&&sel&&rest()});
+altar.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')rest()});
+altar.addEventListener('pointercancel',rest);
+altar.addEventListener('click',e=>{if(by==='touch'){if(sel&&last===sel)go(sel.book);return}const q=at(e);if(q)look(q,'mouse');if(q&&sel)go(sel.book)});
+tip.addEventListener('click',e=>{e.preventDefault();if(sel)go(sel.book)});
+document.addEventListener('pointerdown',e=>{if(sel&&!altar.contains(e.target)&&!tip.contains(e.target))rest()});
+altar.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+if(e.key==='Escape')return rest();
+if(sel&&(e.key==='Enter'||e.key===' ')){e.preventDefault();return go(sel.book)}
+if(!d||!cells.length)return;e.preventDefault();
+let k=sel;if(!k)k=cells[0];else if(d[1])k=cells.find(o=>o.c===k.c&&(d[1]>0?o.a===k.b:o.b===k.a))||k;
+else for(let c=k.c+d[0];c>=0&&c<C;c+=d[0]){const o=cells.find(o=>o.c===c&&o.a<k.b&&o.b>=k.b);if(o){k=o;break}}
+look({u:(k.c+.5)/C,v:(k.a+k.b)/2/rows},'key')});
+altar.addEventListener('blur',()=>{if(by==='key')rest()});
+const ro=new ResizeObserver(()=>{if(out.clientWidth!==wide)draw()});
+const start=()=>{draw();ro.observe(out);if(!calm.matches)sweep()};
+__LIVE__
+}</script>
+</body></html>

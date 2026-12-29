@@ -57,7 +57,7 @@
             transform: translateY(0);
         }
 
-        /* 圣诞树共读：点开选年份 */
+        /* 书封集、圣诞树共读：点开选年份 */
         .years {
             display: inline-block;
             position: relative;
@@ -119,7 +119,13 @@
 <body>
     <main class="wrap">
         <h1>Moon Night</h1>
-        <a href="./annual_report_2025/index.html">书封集 · Book Wrapped</a>
+        <details class="years">
+            <summary>书封集 · Book Wrapped</summary>
+            <div class="years-menu">
+                <a href="./annual_report_2025/index.html">2025</a>
+                <a href="./spectrum_2026/">垃圾站2026</a>
+            </div>
+        </details>
         <details class="years">
             <summary>圣诞树共读 · Reading Tree</summary>
             <div class="years-menu">
@@ -132,12 +138,12 @@
     </main>
     <script>
         // 点别处或按 Esc 收起年份菜单
-        const years = document.querySelector('.years');
+        const menus = document.querySelectorAll('.years');
         document.addEventListener('click', (e) => {
-            if (!years.contains(e.target)) years.open = false;
+            menus.forEach((m) => { if (!m.contains(e.target)) m.open = false; });
         });
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') years.open = false;
+            if (e.key === 'Escape') menus.forEach((m) => { m.open = false; });
         });
     </script>
 </body>

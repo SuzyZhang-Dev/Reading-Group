@@ -12,6 +12,12 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "8756", "--directory", "docs"],
       "port": 8756
+    },
+    {
+      "name": "spectrum",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["spectrum_2026/dev.mjs"],
+      "port": 8931
     }
   ]
 }

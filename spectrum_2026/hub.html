@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>垃圾站2026 · Moon Night</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;800&display=swap" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:#0a0607;color:#f5efe0;font:16px/1.55 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip;--x:max(16px,2.5vw)}
+header{position:relative;height:200px;overflow:hidden}
+#sun{position:absolute;top:0;left:50%;width:360px;height:200px;transform:translateX(-50%)}
+.back{position:absolute;left:var(--x);top:0;padding:6px 14px 4px 0;font-size:14px;line-height:20px;color:#cbc2b6;text-underline-offset:4px}
+.back:hover{color:#f5efe0}
+h1{position:absolute;left:var(--x);top:36px;margin:0;font-size:52px;font-weight:800;line-height:1.05}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid #f5efe0}
+li{border-bottom:1px solid #f5efe0}
+li>*{display:grid;grid-template-columns:260px 1fr;height:112px}
+a{color:inherit}
+li a{text-decoration:none}
+.who{align-self:center;padding-left:var(--x)}
+h2{margin:0;font-size:32px;font-weight:800;line-height:1.2}
+.who p{margin:4px 0 0;font-size:14px;color:#cbc2b6}
+li svg{display:block;width:100%;height:100%;transform-origin:right;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+li a:hover svg{transform:scaleY(1.12)}
+a:focus-visible{outline:3px solid #a99bd6;outline-offset:-3px}
+.wait h2,.wait p{color:#8d857c}.wait>div{height:88px}
+@media(max-width:599px){header{height:160px}#sun{left:auto;right:-86px;transform:scale(.6);transform-origin:top center}h1{font-size:44px;top:92px}li>*{grid-template-columns:1fr;grid-template-rows:auto 56px;height:auto}.who{padding:14px var(--x) 12px}.wait>div{display:block;height:auto}}
+@media(prefers-reduced-motion:reduce){li svg{transition:none}}
+</style></head><body>
+<header><svg id="sun" viewBox="0 0 360 200" aria-hidden="true"></svg><a class="back" href="../">Moon Night</a><h1>垃圾站2026</h1></header>
+<main><ul>
+__ROWS__
+</ul></main>
+<script>{__SUN__
+document.getElementById('sun').innerHTML=sun}</script>
+</body></html>
