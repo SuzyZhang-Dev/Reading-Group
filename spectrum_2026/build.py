@@ -152,7 +152,7 @@ def person(p):
     for b in miss: print(f"  {b['n']}.jpg  {b['t']}")
     # 入口页的色带：有颜色的按色相，后面接黑、灰、白
     C=[b for b in solo if "c" in b]
-    return dict(total=total,strip=[b["c"] for b in sorted((b for b in C if tint(b["l"],b["q"])),key=lambda b:b["h"])]+[b["c"] for b in sorted((b for b in C if not tint(b["l"],b["q"])),key=lambda b:b["l"])])
+    return dict(strip=[b["c"] for b in sorted((b for b in C if tint(b["l"],b["q"])),key=lambda b:b["h"])]+[b["c"] for b in sorted((b for b in C if not tint(b["l"],b["q"])),key=lambda b:b["l"])])
 
 people=json.loads((D/"people.json").read_text());cache=D/"people/summary.json"
 known=json.loads(cache.read_text()) if cache.exists() else {}
@@ -167,6 +167,6 @@ def row(p):
     name=H.escape(p["name"]);k=known.get(p["slug"])
     if not k: return f'<li class="wait"><div><div class="who"><h2>{name}</h2><p>书单还没到</p></div></div></li>'
     n=len(k["strip"]);bars="".join(f'<path fill="{c}" d="M{i} 0h1.05v1h-1.05z"/>' for i,c in enumerate(k["strip"]))
-    return f'<li><a href="{p["slug"]}/"><div class="who"><h2>{name}</h2><p>{k["total"]}</p></div><svg viewBox="0 0 {n} 1" preserveAspectRatio="none" aria-hidden="true">{bars}</svg></a></li>'
+    return f'<li><a href="{p["slug"]}/"><div class="who"><h2>{name}</h2></div><svg viewBox="0 0 {n} 1" preserveAspectRatio="none" aria-hidden="true">{bars}</svg></a></li>'
 for f in("edit.js","save.js"): shutil.copy(D/f,OUT/f)
 (OUT/"index.html").write_text(fill("hub.html",ROWS="\n".join(map(row,people))))
