@@ -55,7 +55,7 @@ footer button{min-height:44px;padding:0;border:0;background:none;color:#cbc2b6;f
 <div class="top">
 <a class="back" href="../">垃圾站2026</a>
 <h1><span>2026</span><span>阅读光谱</span></h1>
-<div class="say"><p>英俊读完 87 本书。<br>作者来自 17 个国家和地区，<span>其中有 57 位女作家。</span></p><p>灵感取自 Hilma af Klint 的画《祭坛画 1 号》（1915）</p></div>
+<div class="say"><p>读完 87 本书。<br>作者来自 17 个国家和地区，<span>其中有 57 位女作家。</span></p><p>排版灵感：Hilma af Klint, <cite lang="sv">Grupp X, nr 1, Altarbild</cite>, 1915</p></div>
 <form id="ctl">
 <fieldset><legend>排列方式</legend>
 <label><input type="radio" name="sort" id="s-color" value="color" checked><span>光谱</span></label>
@@ -71,8 +71,8 @@ const B=[{"n": 1, "m": 1, "t": "长征", "a": "[法]西蒙娜·波伏瓦", "k": 
 const $=i=>document.getElementById(i),out=$('out'),ctl=$('ctl'),altar=$('altar'),tip=$('tip');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
-// 电脑上固定 9 列；窄屏放不下就按每列约 175 像素减少
-const size=()=>{const w=out.clientWidth;return w>=1150?9:Math.max(2,Math.round(w/175))};
+// 电脑上固定 9 列；窄屏放不下就按每列约 175 像素减少。存长图时由 save.js 指定列数
+const size=()=>{const w=out.clientWidth,n=+document.documentElement.dataset.cols;return n||(w>=1150?9:Math.max(2,Math.round(w/175)))};
 // 看得出颜色的按色相分列；真正的黑白灰没有色相，按深浅插进各列
 const tint=b=>b.q>=.025||b.q>=.012&&b.l>.33&&b.l<.98;
 let cols=0,wide=0;

@@ -4,7 +4,7 @@
   书单.xlsx         表头要有“书名”，其余列（月份、作者、性别、字数、分类、评分）有就用
   covers/序号.jpg   封面，png、webp 也行
   线上封面/         朋友在网页上换过的封面，由 long.py 同步下来，只用在单页版、长图和入口页的色带上
-  补充.json         可选，按序号补表格里缺的国家、分类，或改正书名、作者、性别
+  补充.json         可选，按序号补表格里缺的国家、分类，或改正书名、作者、性别、评分
 
 python3 build.py          生成全部
 python3 build.py que      只重做一个人（入口页照样更新）
@@ -113,7 +113,7 @@ def person(p):
         head=re.match(r"\[.+?\]|",b["a"])[0]   # 改作者名时，留住表格里的国家
         for k,v in x.items():
             if k=="作者": v=head+v
-            if k!="国家": b[{"书名":"t","作者":"a","性别":"g","分类":"k"}[k]]=v
+            if k!="国家": b[{"书名":"t","作者":"a","性别":"g","分类":"k","评分":"s"}[k]]=v
         if "国家" in x: b["a"]=f"[{x['国家']}]"+re.sub(r"^\[.+?\]","",b["a"])
     full=sum(b["w"]>0 for b in B)>=.9*len(B);words=round(sum(b.pop("w") for b in B)) if full else 0  # 字数没填全就不报总数
     women={x for b in B if b.pop("g")=="女" for x in authors(b["a"]) if x}-set(p.get("men",[]))
@@ -140,7 +140,7 @@ def person(p):
     sorts=[("s-color","color","光谱")]+[("s-month","month","月份")]*any(b["m"] for b in B)+[("s-star","star","评分")]*any(b["s"] for b in B)
     tools=(pick("sort","排列方式",sorts) if len(sorts)>1 else "")+(pick("kind","类别",[("k-all","","全部"),("k-fic","虚构","虚构"),("k-non","非虚构","非虚构")]) if len({b["k"] for b in B})>1 else "")
     kw=dict(TODO="" if p.get("blank") else "<p>封面待补（${b.n} 号）</p>",NAME=H.escape(p["name"]),TOOLS=f'<form id="ctl">\n{tools}</form>\n' if tools else '<form id="ctl" hidden></form>\n')
-    page=fill("template.html",DATA=js(B),SAY=f"{H.escape(p['name'])}{total}。"+(f"<br>{who}" if who else ""),BACK='<a class="back" href="../">垃圾站2026</a>\n',FOOT='<footer><button type="button" id="save">存成长图</button><button type="button" id="swap">换封面</button></footer>\n',LIVE=(D/"live.js").read_text().strip(),SLUG=p["slug"],**kw)
+    page=fill("template.html",DATA=js(B),SAY=f"{total}。"+(f"<br>{who}" if who else ""),BACK='<a class="back" href="../">垃圾站2026</a>\n',FOOT='<footer><button type="button" id="save">存成长图</button><button type="button" id="swap">换封面</button></footer>\n',LIVE=(D/"live.js").read_text().strip(),SLUG=p["slug"],**kw)
     (out/"index.html").write_text(re.sub(r'<meta name="claude:search".*?>\n?',"",page))
     more=src/"线上封面";new=json.loads((more/"目录.json").read_text()) if (more/"目录.json").exists() else {}
     solo=[{**b,"i":data[b["n"]]} if b["n"] in data else b for b in B]
