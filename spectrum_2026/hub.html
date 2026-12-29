@@ -11,13 +11,21 @@ header{position:relative;height:175px;overflow-x:clip}
 .back{position:absolute;left:calc(var(--x) - 10px);top:4px;padding:12px 10px;color:#cbc2b6}.back svg{display:block}
 .back:hover{color:#f5efe0}
 h1{position:absolute;left:var(--x);top:60px;white-space:nowrap;margin:0;font-size:52px;font-weight:800;line-height:1.05}
-#ours{position:absolute;right:var(--x);top:70px;z-index:2}
-#ours button{display:block;min-height:44px;padding:0;border:0;background:none;color:#f5efe0;font:inherit;font-size:18px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;cursor:pointer}
+/* 右上角两行字，移上去在左边弹出小卡片；手机上卡片在两行字下面 */
+#ours{position:absolute;right:var(--x);top:46px;z-index:2;text-align:right}
+#ours button{min-height:44px;padding:0;border:0;background:none;color:#f5efe0;font:inherit;font-size:18px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;cursor:pointer}
 #ours button:focus-visible{outline:3px solid #a99bd6;outline-offset:2px}
-/* 悬浮的三张小封面，一样高；--w 是高为 1 时三张加起来的宽 */
-#ours div{position:absolute;right:0;top:100%;display:flex;gap:10px;padding:12px;background:#1b1512;box-shadow:0 6px 24px #000c;--h:min(136px,calc((100vw - 2*var(--x) - 44px)/var(--w)));visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}
-#ours.open div{visibility:visible;opacity:1;transform:none}
-#ours img{display:block;height:var(--h);width:auto}
+.peek{height:44px}
+.pop{position:absolute;right:calc(100% + 16px);top:0;padding:12px;background:#1b1512;box-shadow:0 6px 24px #000c;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}
+.pop::after{content:"";position:absolute;left:100%;top:0;width:16px;height:100%}   /* 鼠标从字移到卡片，中间不断开 */
+.open .pop{visibility:visible;opacity:1;transform:none}
+/* 三张小封面，一样高；--w 是高为 1 时三张加起来的宽 */
+.pics{display:flex;gap:10px;--h:min(136px,calc((100vw - 2*var(--x) - 44px)/var(--w)))}
+.pics img{display:block;height:var(--h);width:auto}
+.love{--c:min(52px,calc((100vw - 2*var(--x) - 82px)/5));border-spacing:2px;table-layout:fixed;width:calc(5*var(--c) + 58px);line-height:1}
+.love caption{position:absolute;right:16px;top:20px;font-size:14px;color:#cbc2b6}
+.love th{padding:0;font-size:15px;font-weight:500;text-align:center;white-space:nowrap}.love th[scope=row],.love tr>:first-child{width:44px;text-align:left}
+.love td{width:var(--c);height:var(--c);padding:0;font-size:18px;font-weight:500;text-align:center}.love tr:last-child>*{height:26px;vertical-align:bottom}
 ul{list-style:none;margin:0;padding:0;border-top:1px solid #f5efe0}
 li{border-bottom:1px solid #f5efe0}
 li>*{display:grid;grid-template-columns:260px 1fr;height:112px}
@@ -30,19 +38,23 @@ li svg{display:block;width:100%;height:100%;transform-origin:right;transition:tr
 li a:hover svg{transform:scaleY(1.12)}
 a:focus-visible{outline:3px solid #a99bd6;outline-offset:-3px}
 .wait h2,.wait p{color:#8d857c}.wait>div{height:88px}
-@media(max-width:949px){header{--t:min(52px,calc((100vw - 32px)/9.5));height:calc(160px + 1.05*var(--t))}#ours{top:calc(108px + 1.05*var(--t))}#ours button{font-size:16px}#sun{left:auto;right:-86px;transform:scale(.6);transform-origin:top center}h1{font-size:var(--t);top:106px}}
-@media(max-width:599px){li>*{grid-template-columns:1fr;grid-template-rows:auto 56px;height:auto}.who{padding:14px var(--x) 12px}.wait>div{display:block;height:auto}}
-@media(prefers-reduced-motion:reduce){li svg{transition:none}#ours div{transition:none}}
+@media(max-width:949px){header{--t:min(52px,calc((100vw - 32px)/9.5));height:calc(204px + 1.05*var(--t))}#ours{top:calc(108px + 1.05*var(--t))}#ours button{font-size:16px}#sun{left:auto;right:-86px;transform:scale(.6);transform-origin:top center}h1{font-size:var(--t);top:106px}}
+@media(max-width:599px){.pop{right:0;top:100%}.pop::after{content:none}li>*{grid-template-columns:1fr;grid-template-rows:auto 56px;height:auto}.who{padding:14px var(--x) 12px}.wait>div{display:block;height:auto}}
+@media(prefers-reduced-motion:reduce){li svg{transition:none}.pop{transition:none}}
 </style></head><body>
-<header><svg id="sun" viewBox="0 0 360 200" aria-hidden="true"></svg><a class="back" href="../" aria-label="返回 Moon Night"><svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 2 3 10l8 8M3 10h24"/></svg></a><h1>垃圾站2026阅读光谱</h1><div id="ours"><button type="button" aria-expanded="false">今年我们都读了…</button><div style="--w:__WIDE__">__SHARED__</div></div></header>
+<header><svg id="sun" viewBox="0 0 360 200" aria-hidden="true"></svg><a class="back" href="../" aria-label="返回 Moon Night"><svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 2 3 10l8 8M3 10h24"/></svg></a><h1>垃圾站2026阅读光谱</h1><div id="ours">
+<div class="peek"><button type="button" aria-expanded="false">今年我们都读了…</button><div class="pop pics" style="--w:__WIDE__">__SHARED__</div></div>
+<div class="peek"><button type="button" aria-expanded="false">谁是你最爱的人</button><div class="pop">__LOVE__</div></div>
+</div></header>
 <main><ul>
 __ROWS__
 </ul></main>
 <script>{__SUN__
 document.getElementById('sun').innerHTML=sun}
-{const o=document.getElementById('ours'),b=o.firstChild,show=v=>{o.classList.toggle('open',v);b.setAttribute('aria-expanded',v)};let by='';
+for(const o of document.querySelectorAll('.peek')){const b=o.firstChild,show=v=>{o.classList.toggle('open',v);b.setAttribute('aria-expanded',v)};let by='';
 o.onpointerenter=e=>{if(e.pointerType==='mouse')show(true)};o.onpointerleave=e=>{if(e.pointerType==='mouse')show(false)};
 // 手机和键盘没有悬浮，点一下打开，再点一下收起
 b.onpointerdown=e=>{by=e.pointerType};b.onclick=()=>{if(by!=='mouse')show(!o.classList.contains('open'));by=''};
+o.addEventListener('focusout',e=>{if(!o.contains(e.relatedTarget))show(false)});
 document.addEventListener('pointerdown',e=>{if(!o.contains(e.target))show(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)})}</script>
 </body></html>

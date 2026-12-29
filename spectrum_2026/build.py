@@ -15,6 +15,7 @@ from datetime import date,timedelta
 import base64,html as H,io,json,re,shutil,sys,unicodedata,warnings
 from pathlib import Path
 import numpy as np,openpyxl
+import overlap
 from PIL import Image
 warnings.simplefilter("ignore")
 D=Path(__file__).resolve().parent;OUT=D.parent/"docs/spectrum_2026"
@@ -152,7 +153,7 @@ def person(p):
     for b in miss: print(f"  {b['n']}.jpg  {b['t']}")
     # 入口页的色带：有颜色的按色相，后面接黑、灰、白
     C=[b for b in solo if "c" in b]
-    return dict(strip=[b["c"] for b in sorted((b for b in C if tint(b["l"],b["q"])),key=lambda b:b["h"])]+[b["c"] for b in sorted((b for b in C if not tint(b["l"],b["q"])),key=lambda b:b["l"])])
+    return dict(titles=[b["t"] for b in B],strip=[b["c"] for b in sorted((b for b in C if tint(b["l"],b["q"])),key=lambda b:b["h"])]+[b["c"] for b in sorted((b for b in C if not tint(b["l"],b["q"])),key=lambda b:b["l"])])
 
 people=json.loads((D/"people.json").read_text());cache=D/"people/summary.json"
 known=json.loads(cache.read_text()) if cache.exists() else {}
@@ -176,4 +177,13 @@ pics=[];wide=0
 for i,(who,n,t) in enumerate(SHARED,1):
     im=Image.open(next((D/"people"/who/"covers").glob(f"{n}.*"))).convert("RGB");im.thumbnail((408,408));im.save(OUT/"shared"/f"{i}.jpg",quality=86)
     pics.append(f'<img src="shared/{i}.jpg" width="{im.width}" height="{im.height}" alt="《{t}》封面" fetchpriority="low">');wide+=im.width/im.height
-(OUT/"index.html").write_text(fill("hub.html",ROWS="\n".join(map(row,people)),SHARED="".join(pics),WIDE=round(wide,4)))
+# 入口页“谁是你最爱的人”：两两都读过多少本，越亮越多（底色从暗棕到太阳的金色）
+LOVE=[p for s in("que","yingjun","shanshan","meimei","yiyi","tuzi") for p in people if p["slug"]==s and s in known]   # 重合多的排在一起
+both=overlap.shared({p["slug"]:known[p["slug"]]["titles"] for p in LOVE});most=max(both.values())
+RAMP=[(0,(27,21,18)),(.3,(79,51,26)),(.6,(156,102,41)),(.8,(200,146,67)),(1,(239,184,70))]
+def cell(n):
+    v=n/most;c=[round(np.interp(v,[a for a,_ in RAMP],[x[k] for _,x in RAMP])) for k in range(3)]
+    return f'<td style="background:#{"%02x%02x%02x"%tuple(c)}{";color:#0a0607" if v>.61 else ""}">{n}</td>'   # 亮格子上用黑字
+nm=[H.escape(p["name"]) for p in LOVE]
+love='<table class="love"><caption>两人都读过的本数</caption>\n'+"\n".join(f'<tr><th scope="row">{nm[i]}</th>'+"".join(cell(both[LOVE[i]["slug"],LOVE[j]["slug"]]) for j in range(i))+"</tr>" for i in range(1,len(LOVE)))+"\n<tr><td></td>"+"".join(f'<th scope="col">{x}</th>' for x in nm[:-1])+"</tr></table>"
+(OUT/"index.html").write_text(fill("hub.html",LOVE=love,ROWS="\n".join(map(row,people)),SHARED="".join(pics),WIDE=round(wide,4)))
