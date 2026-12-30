@@ -4,7 +4,7 @@
   书单.xlsx         表头要有“书名”，其余列（月份、作者、性别、字数、分类、评分）有就用
   covers/序号.jpg   封面，png、webp 也行
   线上封面/         朋友在网页上换过的封面，由 long.py 同步下来，只用在单页版、长图和入口页的色带上
-  补充.json         可选，按序号补表格里缺的国家、分类，或改正书名、作者、性别、评分
+  补充.json         可选，按序号补表格里缺的国家、分类，或改正书名、作者、性别、评分；带“月份”的是表格里还没填的新书
 
 python3 build.py          生成全部
 python3 build.py que      只重做一个人（入口页照样更新）
@@ -110,7 +110,11 @@ def fill(name,**kw):
 def person(p):
     src=D/"people"/p["slug"];B=read(p["path"]);more=src/"补充.json"
     for n,x in (json.loads(more.read_text()) if more.exists() else {}).items():
-        b=next(b for b in B if b["n"]==int(n))
+        b=next((b for b in B if b["n"]==int(n)),None)
+        if "月份" in x:   # 整本写在这里的新书：表格里填上这一行之后，就以表格为准
+            if not b: B.append(dict(n=int(n),m=month(x["月份"]),t=x["书名"],a=f"[{x['国家']}]{x['作者']}",g=x["性别"],k=x["分类"],s=number(x.get("评分")),w=number(x.get("字数"))))
+            continue
+        assert b,f"{p['name']}的表格里没有 {n} 号"
         head=re.match(r"\[.+?\]|",b["a"])[0]   # 改作者名时，留住表格里的国家
         for k,v in x.items():
             if k=="作者": v=head+v
